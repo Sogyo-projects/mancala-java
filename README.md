@@ -35,7 +35,7 @@ To tell the build tool which files to compile, the above structure is used. In s
 
 ## Using Gradle
 
-You can either install Gradle on your machine and use the installation or use the Gradle wrapper files found next to this README. Replace the `./gradlew` command with `gradle` if using the globally installed Gradle or `.\gradlew.bat` if you're running the Windows batch script.
+You can either install Gradle on your machine and use the installation or use the Gradle wrapper files found next to this README. Replace the `./gradlew` command with `gradle` if using the globally installed Gradle or `.\gradlew.bat` if you're running the Windows batch script. Depending on your Java version, you may need to use a different [version](https://docs.gradle.org/current/userguide/compatibility.html) of Gradle. This can be accomplished by changing the `distributionUrl` field in the `gradle/wrapper/gradle-wrapper.properties` file.
 
 ```bash
 # Building
