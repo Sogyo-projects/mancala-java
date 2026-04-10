@@ -1,6 +1,6 @@
 package nl.sogyo.mancala.domain;
 
-interface iPit {
+public interface iPit {
 
     int getAmount();
     Player getOwner();
