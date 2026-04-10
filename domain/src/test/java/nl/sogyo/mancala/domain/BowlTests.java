@@ -7,13 +7,16 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 public class BowlTests {
-    Bowl bowl;
+    Bowl rootbowl;
     iPit neighbour;
+    iPit currentNeighbour;
+    int amount;
 
     @BeforeEach
-    public void bowlInitialization() {
-        bowl = new Bowl();
-        neighbour = bowl.getNeighbour();
+    public void rootbowlInitialization() {
+        rootbowl = new Bowl();
+        neighbour = rootbowl.getNeighbour(1);
+        amount = rootbowl.getAmount();
     }
 
     @Test
@@ -22,31 +25,42 @@ public class BowlTests {
     }
 
     @Test
-    public void testCreatedBowlIsOfClassBowl() {
-        Assertions.assertInstanceOf(Bowl.class, bowl);
+    public void testRootbowlIsOfClassBowl() {
+        Assertions.assertInstanceOf(Bowl.class, rootbowl);
     }
 
     @Test
-    public void testBowlCanReturnAmount() {
-        Assertions.assertDoesNotThrow(() -> bowl.getAmount());
+    public void testRootbowlCanReturnAmount() {
+        Assertions.assertDoesNotThrow(() -> rootbowl.getAmount());
     }
 
     @Test
-    public void testBowlAmountReturnsFourAfterCreation() {
-        int amount = bowl.getAmount();
-
+    public void testRootbowlAmountReturnsFourAfterCreation() {
         Assertions.assertEquals(4,amount);
     }
 
     @ParameterizedTest
     @ValueSource(ints = {1,2,3,4,5})
-    public void testBowlHasFiveNeighbours(int count) {
-        iPit currentNeighbour = bowl.getNeighbour();
+    public void testRootbowlHasFiveNeighboursOfTypeBowl(int count) {
+        currentNeighbour = rootbowl.getNeighbour(count);
 
-        for (int i = 0; i < count; i++) {
-            currentNeighbour = currentNeighbour.getNeighbour();
-        }
+        Assertions.assertInstanceOf(Bowl.class, currentNeighbour);
+    }
 
-        Assertions.assertInstanceOf(iPit.class, currentNeighbour);
+    @ParameterizedTest
+    @ValueSource(ints = {1,2,3,4,5})
+    public void testRootbowlNeighboursGetAmountEachReturnFourAfterRootbowlCreation(int count) {
+        int currentNeighbourAmount;
+        currentNeighbour = rootbowl.getNeighbour(count);
+        currentNeighbourAmount = currentNeighbour.getAmount();
+
+        assert(4 == currentNeighbourAmount);
+    }
+
+    @Test
+    public void testSixthNeighbourIsAKalaha() {
+        currentNeighbour = rootbowl.getNeighbour(6);
+
+        Assertions.assertInstanceOf(Kalaha.class, currentNeighbour);
     }
 }

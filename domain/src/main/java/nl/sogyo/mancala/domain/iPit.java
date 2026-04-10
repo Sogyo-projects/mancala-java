@@ -3,5 +3,5 @@ package nl.sogyo.mancala.domain;
 interface iPit {
 
     int getAmount();
-    iPit getNeighbour();
+    iPit getNeighbour(int count);
 }

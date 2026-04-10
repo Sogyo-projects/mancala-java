@@ -6,15 +6,16 @@ public class Bowl implements iPit{
 
     Bowl() {
         this.amount = 4;
-        this.neighbour = new Bowl(5);
+        this.neighbour = new Bowl(13, this);
     }
 
-    Bowl(int neighboursToGo) {
-        if (neighboursToGo > 0) {
-            this.neighbour = new Bowl(neighboursToGo-1);
+    Bowl(int neighboursToGo, Bowl rootbowl) {
+        this.amount = 4;
+        if (neighboursToGo == 9 || neighboursToGo == 2) {
+            this.neighbour = new Kalaha(neighboursToGo - 1, rootbowl);
         }
         else {
-            this.neighbour = this;
+            this.neighbour = new Bowl(neighboursToGo - 1, rootbowl);
         }
     }
 
@@ -22,7 +23,11 @@ public class Bowl implements iPit{
         return this.amount;
     }
 
-    public iPit getNeighbour() {
-        return this.neighbour;
+    public iPit getNeighbour(int count) {
+        if (count > 1) {
+            return neighbour.getNeighbour(count - 1);
+        } else {
+            return neighbour;
+        }
     }
 }
