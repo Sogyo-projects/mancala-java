@@ -1,7 +1,7 @@
 package nl.sogyo.mancala.domain;
 
 public class Player {
-    Player opponent;
+    private final Player opponent;
     private boolean hasTurn;
 
     Player() {
@@ -11,6 +11,10 @@ public class Player {
 
     Player(Player opponent) {
         this.opponent = opponent;
+    }
+
+    Player getOpponent() {
+        return this.opponent;
     }
 
     boolean getHasTurn() {

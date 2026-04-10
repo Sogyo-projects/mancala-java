@@ -4,14 +4,14 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-public class PlayerTest {
+public class PlayerTests {
     Player player;
     Player opponent;
 
     @BeforeEach
     public void playerInitialization() {
         player = new Player();
-        opponent = player.opponent;
+        opponent = player.getOpponent();
     }
 
     @Test
@@ -21,7 +21,7 @@ public class PlayerTest {
 
     @Test
     public void testPlayerObjectHasOpponent() {
-        Assertions.assertEquals(player, opponent.opponent);
+        Assertions.assertEquals(player, opponent.getOpponent());
     }
 
     @Test
