@@ -10,6 +10,7 @@ public class KalahaTests {
     Bowl rootbowl;
     Kalaha kalaha;
     int amount;
+    Player owner;
     Bowl neighbour;
     iPit currentNeighbour;
 
@@ -20,12 +21,13 @@ public class KalahaTests {
         rootbowl = new Bowl();
         kalaha = (Kalaha) rootbowl.getNeighbour(6);
         amount = kalaha.getAmount();
+        owner = kalaha.getOwner();
         neighbour = (Bowl) kalaha.getNeighbour(1);
     }
 
     @Test
     public void testKahalaCanBeCreated() {
-        Assertions.assertDoesNotThrow(() -> new Kalaha(0, rootbowl));
+        Assertions.assertDoesNotThrow(() -> new Kalaha(0, rootbowl, owner));
     }
 
     @Test

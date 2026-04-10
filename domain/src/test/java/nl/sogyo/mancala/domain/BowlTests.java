@@ -11,12 +11,14 @@ public class BowlTests {
     iPit neighbour;
     iPit currentNeighbour;
     int amount;
+    Player owner;
 
     @BeforeEach
     public void rootbowlInitialization() {
         rootbowl = new Bowl();
-        neighbour = rootbowl.getNeighbour(1);
         amount = rootbowl.getAmount();
+        owner = rootbowl.getOwner();
+        neighbour = rootbowl.getNeighbour(1);
     }
 
     @Test
@@ -37,6 +39,42 @@ public class BowlTests {
     @Test
     public void testRootbowlAmountReturnsFourAfterCreation() {
         Assertions.assertEquals(4,amount);
+    }
+
+    @Test
+    public void testRootbowlHasPlayerOwner() {
+        Assertions.assertInstanceOf(Player.class, owner);
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {1,2,3,4,5,6})
+    public void testFirstSixNeighboursOfRootbowlHaveSameOwner(int count) {
+        Player currentNeighbourOwner;
+        currentNeighbour = rootbowl.getNeighbour(count);
+        currentNeighbourOwner = currentNeighbour.getOwner();
+
+        Assertions.assertEquals(owner,currentNeighbourOwner);
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {7,8,9,10,11,12,13})
+    public void testNeighboursNumberSevenUntilThirteenHaveTheSameOwner(int count) {
+        Player seventhNeighbourOwner = rootbowl.getNeighbour(7).getOwner();
+        Player currentNeighbourOwner;
+        currentNeighbour = rootbowl.getNeighbour(count);
+        currentNeighbourOwner = currentNeighbour.getOwner();
+
+        Assertions.assertEquals(seventhNeighbourOwner,currentNeighbourOwner);
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {7,8,9,10,11,12,13})
+    public void testNeighboursNumberSevenUntilThirteenAllHaveADifferentOwnerThanRootbowl(int count) {
+        Player currentNeighbourOwner;
+        currentNeighbour = rootbowl.getNeighbour(count);
+        currentNeighbourOwner = currentNeighbour.getOwner();
+
+        Assertions.assertNotEquals(owner,currentNeighbourOwner);
     }
 
     @ParameterizedTest

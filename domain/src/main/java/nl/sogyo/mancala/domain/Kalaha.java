@@ -2,11 +2,13 @@ package nl.sogyo.mancala.domain;
 
 public class Kalaha implements iPit {
     private int amount;
+    private final Player owner;
     private final Bowl neighbour;
 
-    Kalaha(int neighboursToGo, Bowl rootbowl) {
+    Kalaha(int neighboursToGo, Bowl rootbowl, Player owner) {
         this.amount = 0;
-        if (neighboursToGo == 8) { this.neighbour = new Bowl(neighboursToGo - 1, rootbowl);}
+        this.owner = owner;
+        if (neighboursToGo == 8) { this.neighbour = new Bowl(neighboursToGo - 1, rootbowl, owner.getOpponent());}
         else {
             this.neighbour = rootbowl;
         }
@@ -14,6 +16,10 @@ public class Kalaha implements iPit {
 
     public int getAmount() {
         return this.amount;
+    }
+
+    public Player getOwner() {
+        return this.owner;
     }
 
     public iPit getNeighbour(int count) {
