@@ -10,13 +10,13 @@ public class BowlTests {
     Bowl rootbowl;
     iPit neighbour;
     iPit currentNeighbour;
-    int amount;
+    int startAmount;
     Player owner;
 
     @BeforeEach
     public void rootbowlInitialization() {
         rootbowl = new Bowl();
-        amount = rootbowl.getAmount();
+        startAmount = rootbowl.getAmount();
         owner = rootbowl.getOwner();
         neighbour = rootbowl.getNeighbour(1);
     }
@@ -38,7 +38,7 @@ public class BowlTests {
 
     @Test
     public void testRootbowlAmountReturnsFourAfterCreation() {
-        Assertions.assertEquals(4,amount);
+        Assertions.assertEquals(4, startAmount);
     }
 
     @Test
@@ -74,7 +74,7 @@ public class BowlTests {
         currentNeighbour = rootbowl.getNeighbour(count);
         currentNeighbourOwner = currentNeighbour.getOwner();
 
-        Assertions.assertNotEquals(owner,currentNeighbourOwner);
+        Assertions.assertNotSame(owner,currentNeighbourOwner);
     }
 
     @ParameterizedTest
@@ -100,5 +100,36 @@ public class BowlTests {
         currentNeighbour = rootbowl.getNeighbour(6);
 
         Assertions.assertInstanceOf(Kalaha.class, currentNeighbour);
+    }
+
+    @Test
+    public void testBowlAmountIsZeroAfterPlaying() {
+        rootbowl.play();
+
+        assert(rootbowl.getAmount() == 0);
+    }
+
+    @Test
+    public void testNeighbourReceivedAStoneAfterPlaying() {
+        int initialAmount = neighbour.getAmount();
+
+        rootbowl.play();
+
+        int finalAmount = neighbour.getAmount();
+
+        Assertions.assertEquals((initialAmount+1),finalAmount);
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {1,2,3,4})
+    public void testFirstFourNeighboursAllReceivedAStoneAfterPlayingFourStones(int count) {
+        currentNeighbour = rootbowl.getNeighbour(count);
+        int initialAmount = currentNeighbour.getAmount();
+
+        rootbowl.play();
+
+        int finalAmount = currentNeighbour.getAmount();
+
+        Assertions.assertEquals((initialAmount+1),finalAmount);
     }
 }

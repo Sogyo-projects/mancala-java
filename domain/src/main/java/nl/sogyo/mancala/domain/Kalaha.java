@@ -29,4 +29,12 @@ public class Kalaha implements iPit {
             return neighbour;
         }
     }
+
+    public void pass(int stones) {
+        this.amount += 1;
+
+        if (stones > 1) {
+            neighbour.pass(stones - 1);
+        }
+    }
 }

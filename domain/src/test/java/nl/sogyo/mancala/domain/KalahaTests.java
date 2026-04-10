@@ -64,6 +64,6 @@ public class KalahaTests {
     public void testSeventhNeighboursNeighbourIsRootbowl() {
         currentNeighbour = kalaha.getNeighbour(8);
 
-        Assertions.assertEquals(rootbowl, currentNeighbour);
+        Assertions.assertSame(rootbowl, currentNeighbour);
     }
 }
