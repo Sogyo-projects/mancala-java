@@ -1,4 +1,4 @@
-package mancala.domain;
+package nl.sogyo.mancala.domain;
 
 // Your test class should be in the same 
 // package as the class you're testing.

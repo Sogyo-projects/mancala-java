@@ -1,4 +1,4 @@
-package mancala.domain;
+package nl.sogyo.mancala.domain;
 
 // Make your own mancala implementation using your design.
 // You can take this stub as an example how to make a 
