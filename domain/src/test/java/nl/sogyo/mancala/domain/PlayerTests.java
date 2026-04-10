@@ -57,9 +57,6 @@ public class PlayerTests {
 
     @Test
     public void testOnlyOnePlayerHasTurnAfterSwitchingTurn() {
-        boolean playerOneHasTurn = player.getHasTurn();
-        boolean playerTwoHasTurn = opponent.getHasTurn();
-
         player.switchTurn();
         boolean playerOneStillHasTurn = player.getHasTurn();
         boolean playerTwoStillHasTurn = opponent.getHasTurn();
