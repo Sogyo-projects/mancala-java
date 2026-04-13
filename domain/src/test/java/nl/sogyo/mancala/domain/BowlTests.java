@@ -123,6 +123,9 @@ public class BowlTests {
             currentBowl = (Bowl) neighbours.get(count - 1);
         }
 
+        if (count > 6) {
+            rootbowl.getOwner().switchTurn();
+        }
         currentBowl.play();
         assert(currentBowl.getAmount() == 0);
     }
@@ -142,15 +145,19 @@ public class BowlTests {
         nextBowl = currentBowl.getNeighbour(1);
         initialAmount = nextBowl.getAmount();
 
+        if (count > 6) {
+            rootbowl.getOwner().switchTurn();
+        }
         currentBowl.play();
 
-        assert(nextBowl.getAmount() == (initialAmount+1));
+        Assertions.assertEquals((initialAmount + 1), nextBowl.getAmount());
     }
 
     @Test
     public void testStoneAmountsAfterSpecificPlayOrderDirectlyPlayedAfterCreationOfBowls() {
 
         rootbowl.play();
+        neighbours.get(7).getOwner().switchTurn();
         neighbour.play();
         Bowl thirdNeighbour = (Bowl) neighbours.get(2);
         thirdNeighbour.play();
@@ -345,13 +352,12 @@ public class BowlTests {
                 neighbour.play();
                 ((Bowl) neighbours.get(7)).play();
                 ((Bowl) neighbours.get(3)).play();
+                ((Bowl) neighbours.get(7)).play();
                 ((Bowl) neighbours.get(1)).play();
                 ((Bowl) neighbours.get(6)).play();
-                ((Bowl) neighbours.get(11)).play();
-                rootbowl.play();
                 ((Bowl) neighbours.get(7)).play();
                 ((Bowl) neighbours.get(4)).play();
-                kalahaAmount = 6;
+                kalahaAmount = 7;
                 break;
             case 1:
                 ((Bowl) neighbours.get(1)).play();
@@ -360,17 +366,14 @@ public class BowlTests {
                 neighbour.play();
                 ((Bowl) neighbours.get(7)).play();
                 ((Bowl) neighbours.get(3)).play();
+                ((Bowl) neighbours.get(7)).play();
                 ((Bowl) neighbours.get(1)).play();
                 ((Bowl) neighbours.get(6)).play();
-                ((Bowl) neighbours.get(11)).play();
-                rootbowl.play();
-                ((Bowl) neighbours.get(8)).play();
-                ((Bowl) neighbours.get(3)).play();
                 ((Bowl) neighbours.get(7)).play();
-                ((Bowl) neighbours.get(0)).play();
-                ((Bowl) neighbours.get(8)).play();
+                ((Bowl) neighbours.get(2)).play();
+                ((Bowl) neighbours.get(7)).play();
                 ((Bowl) neighbours.get(4)).play();
-                kalahaAmount = 14;
+                kalahaAmount = 15;
                 break;
             case 2:
                 ((Bowl) neighbours.get(1)).play();

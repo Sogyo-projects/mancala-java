@@ -40,10 +40,8 @@ public class Bowl implements iPit{
     }
 
     public void play() {
-        boolean endTurn;
-
-        if (amount > 0) {
-            endTurn = neighbour.pass(amount, owner);
+        if (owner.getHasTurn() && amount > 0) {
+            boolean endTurn = neighbour.pass(amount, owner);
             amount = 0;
 
             if (endTurn) {
