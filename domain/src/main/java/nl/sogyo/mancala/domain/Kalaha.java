@@ -30,11 +30,21 @@ public class Kalaha implements iPit {
         }
     }
 
-    public void pass(int stones) {
-        this.amount += 1;
+    public boolean pass(int stones, Player player) {
+        if (owner.equals(player)) {
 
-        if (stones > 1) {
-            neighbour.pass(stones - 1);
+            if (stones >= 1) {
+                amount += 1;
+
+                if (stones == 1) {
+                    return false;
+                }
+
+                return neighbour.pass(stones - 1, player);
+            }
+            return true;        // Case stones == 0 or negative, but should not happen
         }
+
+        return neighbour.pass(stones, player);
     }
 }

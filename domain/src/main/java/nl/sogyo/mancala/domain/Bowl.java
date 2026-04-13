@@ -39,15 +39,27 @@ public class Bowl implements iPit{
     }
 
     public void play() {
-        neighbour.pass(amount);
-        amount = 0;
+        boolean endTurn;
+
+        if (amount > 0) {
+            endTurn = neighbour.pass(amount, owner);
+            amount = 0;
+
+            if (endTurn) {
+                owner.switchTurn();
+            }
+        }
     }
 
-    public void pass(int stones) {
-        amount += 1;
-
-        if (stones > 1) {
-            neighbour.pass(stones - 1);
+    public boolean pass(int stones, Player player) {
+        if (stones >= 1) {
+            amount += 1;
+            if (stones == 1) {
+                // To do: capture
+            }
+            return neighbour.pass(stones - 1, player);
         }
+
+        return true;
     }
 }

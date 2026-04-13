@@ -6,9 +6,12 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import java.util.Arrays;
+import java.util.List;
+
 public class BowlTests {
     Bowl rootbowl;
-    iPit neighbour;
+    Bowl neighbour;
     iPit currentNeighbour;
     int startAmount;
     Player owner;
@@ -18,7 +21,7 @@ public class BowlTests {
         rootbowl = new Bowl();
         startAmount = rootbowl.getAmount();
         owner = rootbowl.getOwner();
-        neighbour = rootbowl.getNeighbour(1);
+        neighbour = (Bowl) rootbowl.getNeighbour(1);
     }
 
     @Test
@@ -131,5 +134,68 @@ public class BowlTests {
         int finalAmount = currentNeighbour.getAmount();
 
         Assertions.assertEquals((initialAmount+1),finalAmount);
+    }
+
+    @Test
+    public void testStoneAmountsAfterSpecificPlayOrderDirectlyPlayedAfterCreationOfBowls() {
+
+        rootbowl.play();
+        neighbour.play();
+        Bowl thirdNeighbour = (Bowl) rootbowl.getNeighbour(3);
+        thirdNeighbour.play();
+
+        int[] expectedResults = {0,0,6,0,7,6,2,5,5,5,4,4,4,0};
+        int[] results = {rootbowl.getAmount(),
+                rootbowl.getNeighbour(1).getAmount(),
+                rootbowl.getNeighbour(2).getAmount(),
+                rootbowl.getNeighbour(3).getAmount(),
+                rootbowl.getNeighbour(4).getAmount(),
+                rootbowl.getNeighbour(5).getAmount(),
+                rootbowl.getNeighbour(6).getAmount(),
+                rootbowl.getNeighbour(7).getAmount(),
+                rootbowl.getNeighbour(8).getAmount(),
+                rootbowl.getNeighbour(9).getAmount(),
+                rootbowl.getNeighbour(10).getAmount(),
+                rootbowl.getNeighbour(11).getAmount(),
+                rootbowl.getNeighbour(12).getAmount(),
+                rootbowl.getNeighbour(13).getAmount(),
+        };
+
+        assert(Arrays.equals(expectedResults, results));
+    }
+
+    @Test
+    public void testKalahaOfOpponentIsSkippedDuringPlayersPlay() {
+
+        Bowl secondNeighbour = (Bowl) rootbowl.getNeighbour(2);
+        Bowl thirdNeighbour = (Bowl) rootbowl.getNeighbour(3);
+        Bowl fourthNeighbour = (Bowl) rootbowl.getNeighbour(4);
+        Bowl fifthNeighbour = (Bowl) rootbowl.getNeighbour(5);
+
+        rootbowl.play();
+        neighbour.play();
+        secondNeighbour.play();
+        thirdNeighbour.play();
+        fourthNeighbour.play();
+        fifthNeighbour.play();
+
+        int[] expectedResults = {1,0,0,0,0,0,5,8,8,7,7,6,6,0};
+        int[] results = {rootbowl.getAmount(),
+                neighbour.getAmount(),
+                secondNeighbour.getAmount(),
+                thirdNeighbour.getAmount(),
+                fourthNeighbour.getAmount(),
+                fifthNeighbour.getAmount(),
+                rootbowl.getNeighbour(6).getAmount(),
+                rootbowl.getNeighbour(7).getAmount(),
+                rootbowl.getNeighbour(8).getAmount(),
+                rootbowl.getNeighbour(9).getAmount(),
+                rootbowl.getNeighbour(10).getAmount(),
+                rootbowl.getNeighbour(11).getAmount(),
+                rootbowl.getNeighbour(12).getAmount(),
+                rootbowl.getNeighbour(13).getAmount(),
+        };
+
+        assert(Arrays.equals(expectedResults, results));
     }
 }
