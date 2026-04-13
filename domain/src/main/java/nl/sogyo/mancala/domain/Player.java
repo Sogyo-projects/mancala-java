@@ -13,6 +13,17 @@ public class Player {
         this.opponent = opponent;
     }
 
+    void switchTurn() {
+        if (hasTurn || !opponent.getHasTurn()) { // can only use this method to end your turn, or take turn when the opponent just ended his turn
+            hasTurn = !hasTurn;
+
+            if (!opponent.getHasTurn()) {
+                opponent.switchTurn();
+            }
+        }
+
+    }
+
     Player getOpponent() {
         return this.opponent;
     }
@@ -20,13 +31,4 @@ public class Player {
     boolean getHasTurn() {
         return hasTurn;
     }
-
-    void switchTurn() {
-        hasTurn = !hasTurn;
-
-        if (opponent.getHasTurn() == hasTurn) {
-            opponent.switchTurn();
-        }
-    }
-
 }
