@@ -23,10 +23,10 @@ public class Kalaha implements iPit {
     }
 
     public iPit getNeighbour(int count) {
-        if (count > 1) {
+        if (count >= 1) {
             return neighbour.getNeighbour(count - 1);
         } else {
-            return neighbour;
+            return this;
         }
     }
 
@@ -46,5 +46,16 @@ public class Kalaha implements iPit {
         }
 
         return neighbour.pass(stones, player);
+    }
+
+    public int capture(int counter) {
+        int capturedAmount;
+
+        counter *= -1; counter++;
+        capturedAmount = neighbour.capture(counter);
+
+        amount += (1 + capturedAmount);
+
+        return 0;
     }
 }

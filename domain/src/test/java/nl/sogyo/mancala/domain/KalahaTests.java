@@ -66,4 +66,17 @@ public class KalahaTests {
 
         Assertions.assertSame(rootbowl, currentNeighbour);
     }
+
+    @Test
+    public void testKalahaReceivesStonesAfterCapture() {
+        Bowl rootbowlFirstNeighbour = (Bowl) rootbowl.getNeighbour(1);
+        Bowl rootbowlFifthNeighbour = (Bowl) rootbowl.getNeighbour(5);
+        Bowl rootBowlSeventhNeighbour = (Bowl) rootbowl.getNeighbour(7);
+
+        rootbowlFifthNeighbour.play();
+        rootBowlSeventhNeighbour.play();
+        rootbowlFirstNeighbour.play();
+
+        assert(kalaha.getAmount() == 2);
+    }
 }
