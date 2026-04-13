@@ -31,10 +31,11 @@ public class Bowl implements iPit{
     }
 
     public iPit getNeighbour(int count) {
-        if (count > 1) {
+        if (count >= 1) {
             return neighbour.getNeighbour(count - 1);
-        } else {
-            return neighbour;
+        }
+        else {      // case count == 0;
+            return this;
         }
     }
 
@@ -54,12 +55,29 @@ public class Bowl implements iPit{
     public boolean pass(int stones, Player player) {
         if (stones >= 1) {
             amount += 1;
-            if (stones == 1) {
-                // To do: capture
+            if (amount == 1 && stones == 1 && player == owner) {
+                initiateCapture();
             }
             return neighbour.pass(stones - 1, player);
         }
 
         return true;
+    }
+
+    private void initiateCapture() {
+        amount = 0;
+
+        neighbour.capture(1);
+    }
+
+    public int capture(int counter){
+        if (counter != 0) {
+            return neighbour.capture(counter + 1);
+        }
+
+        int temp_Amount = amount; // stones amount buffer
+        amount = 0;
+
+        return temp_Amount;
     }
 }
