@@ -6,4 +6,5 @@ public interface iPit {
     Player getOwner();
     iPit getNeighbour(int count);
     boolean pass(int stones, Player player);           // passes stones, returns end turn boolean
+    int capture(int counter);
 }
