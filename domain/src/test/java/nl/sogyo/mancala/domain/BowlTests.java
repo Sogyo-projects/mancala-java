@@ -8,7 +8,6 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 
 public class BowlTests {
     Bowl rootbowl;
@@ -18,7 +17,7 @@ public class BowlTests {
     Player owner;
 
     Bowl neighbour;
-    ArrayList<iPit> neighbours = new ArrayList<iPit>();
+    ArrayList<iPit> neighbours = new ArrayList<>();
 
     @BeforeEach
     public void rootbowlInitialization() {
