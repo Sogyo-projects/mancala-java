@@ -222,7 +222,7 @@ public class BowlTests {
     }
 
     @Test
-    public void testAnOpposingEmptyBowlCanBeCaptured() {
+    public void testAnOpposingEmptyBowlCanNotBeCaptured() {
         Bowl fifthNeighbour = (Bowl) neighbours.get(4);
         Bowl seventhNeighbour = (Bowl) neighbours.get(6);
 
@@ -230,7 +230,7 @@ public class BowlTests {
         seventhNeighbour.play();
         neighbour.play();
 
-        assert(kalaha.getAmount() == 2 && fifthNeighbour.getAmount() == 0);
+        assert(kalaha.getAmount() == 1 && fifthNeighbour.getAmount() == 1);
     }
 
     @Test
@@ -378,11 +378,11 @@ public class BowlTests {
             case 2:
                 ((Bowl) neighbours.get(1)).play();
                 rootbowl.play();
-                ((Bowl) neighbours.get(10)).play();
+                ((Bowl) neighbours.get(11)).play();
                 ((Bowl) neighbours.get(1)).play();
-                ((Bowl) neighbours.get(9)).play();
+                ((Bowl) neighbours.get(10)).play();
                 rootbowl.play();
-                kalahaAmount = 2;
+                kalahaAmount = 6;
                 break;
             case 3:
                 rootbowl.play();

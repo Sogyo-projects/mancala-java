@@ -71,12 +71,12 @@ public class KalahaTests {
     public void testKalahaReceivesStonesAfterCapture() {
         Bowl rootbowlFirstNeighbour = (Bowl) rootbowl.getNeighbour(1);
         Bowl rootbowlFifthNeighbour = (Bowl) rootbowl.getNeighbour(5);
-        Bowl rootBowlSeventhNeighbour = (Bowl) rootbowl.getNeighbour(7);
+        Bowl rootBowlTenthNeighbour = (Bowl) rootbowl.getNeighbour(10);
 
         rootbowlFifthNeighbour.play();
-        rootBowlSeventhNeighbour.play();
+        rootBowlTenthNeighbour.play();
         rootbowlFirstNeighbour.play();
 
-        assert(kalaha.getAmount() == 2);
+        assert(kalaha.getAmount() == 7);
     }
 }
