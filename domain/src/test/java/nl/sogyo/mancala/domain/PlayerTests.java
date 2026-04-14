@@ -121,9 +121,9 @@ public class PlayerTests {
             case 2:
                 ((Bowl) neighbours.get(1)).play();
                 rootbowl.play();
-                ((Bowl) neighbours.get(10)).play();
+                ((Bowl) neighbours.get(11)).play();
                 ((Bowl) neighbours.get(1)).play();
-                ((Bowl) neighbours.get(9)).play();
+                ((Bowl) neighbours.get(10)).play();
                 rootbowl.play();
                 break;
             case 3:
