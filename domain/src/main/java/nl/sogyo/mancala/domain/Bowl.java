@@ -39,7 +39,11 @@ public class Bowl implements iPit{
         }
     }
 
-    public boolean play() {
+    public boolean play(int pitNumber) {
+        return ((Bowl) getNeighbour(pitNumber)).play();
+    }
+
+    private boolean play() {
         boolean gameIsOver;
 
         if (owner.getHasTurn() && amount > 0) {
@@ -54,7 +58,7 @@ public class Bowl implements iPit{
             }
 
             if (gameIsOver) {
-                this.cleanUp();
+                this.initiateCleanUp();
                 return true;
             }
 
@@ -77,10 +81,9 @@ public class Bowl implements iPit{
     }
 
     private void initiateCapture() {
-        int capture = neighbour.capture(1);
+        int capturedAmount = neighbour.capture(1);
 
-        if (capture == -1) {
-        } else {
+        if (capturedAmount != -1) {
             amount = 0;
         }
     }
@@ -110,15 +113,13 @@ public class Bowl implements iPit{
         }
     }
 
-    public void cleanUp() {
+    public void initiateCleanUp() {
         neighbour.cleanUp(this.amount, this);
         amount = 0;
     }
 
     public void cleanUp(int stones, Bowl cleanStarter) {
-        if (this.equals(cleanStarter)) {
-            return;
-        } else {
+        if (!this.equals(cleanStarter)) {
             neighbour.cleanUp(stones + this.amount, cleanStarter);
             amount = 0;
         }

@@ -91,58 +91,58 @@ public class PlayerTests {
 
         switch (count) {
             case 0:
-                ((Bowl) neighbours.get(1)).play();
-                rootbowl.play();
-                ((Bowl) neighbours.get(11)).play();
-                ((Bowl) neighbours.get(0)).play();
-                ((Bowl) neighbours.get(7)).play();
-                ((Bowl) neighbours.get(3)).play();
-                ((Bowl) neighbours.get(7)).play();
-                ((Bowl) neighbours.get(1)).play();
-                ((Bowl) neighbours.get(6)).play();
-                ((Bowl) neighbours.get(7)).play();
-                ((Bowl) neighbours.get(4)).play();
+                rootbowl.play(2);
+                rootbowl.play(0);
+                rootbowl.play(12);
+                rootbowl.play(1);
+                rootbowl.play(8);
+                rootbowl.play(4);
+                rootbowl.play(8);
+                rootbowl.play(2);
+                rootbowl.play(7);
+                rootbowl.play(8);
+                rootbowl.play(5);
                 break;
             case 1:
-                ((Bowl) neighbours.get(1)).play();
-                rootbowl.play();
-                ((Bowl) neighbours.get(11)).play();
-                ((Bowl) neighbours.get(0)).play();
-                ((Bowl) neighbours.get(7)).play();
-                ((Bowl) neighbours.get(3)).play();
-                ((Bowl) neighbours.get(7)).play();
-                ((Bowl) neighbours.get(1)).play();
-                ((Bowl) neighbours.get(6)).play();
-                ((Bowl) neighbours.get(7)).play();
-                ((Bowl) neighbours.get(2)).play();
-                ((Bowl) neighbours.get(7)).play();
-                ((Bowl) neighbours.get(4)).play();
+                rootbowl.play(2);
+                rootbowl.play(0);
+                rootbowl.play(12);
+                rootbowl.play(1);
+                rootbowl.play(8);
+                rootbowl.play(4);
+                rootbowl.play(8);
+                rootbowl.play(2);
+                rootbowl.play(7);
+                rootbowl.play(8);
+                rootbowl.play(3);
+                rootbowl.play(8);
+                rootbowl.play(5);
                 break;
             case 2:
-                ((Bowl) neighbours.get(1)).play();
-                rootbowl.play();
-                ((Bowl) neighbours.get(11)).play();
-                ((Bowl) neighbours.get(1)).play();
-                ((Bowl) neighbours.get(10)).play();
-                rootbowl.play();
+                rootbowl.play(2);
+                rootbowl.play(0);
+                rootbowl.play(12);
+                rootbowl.play(2);
+                rootbowl.play(11);
+                rootbowl.play(0);
                 break;
             case 3:
-                rootbowl.play();
-                ((Bowl) neighbours.get(11)).play();
-                ((Bowl) neighbours.get(4)).play();
-                ((Bowl) neighbours.get(10)).play();
-                ((Bowl) neighbours.get(2)).play();
-                ((Bowl) neighbours.get(9)).play();
-                rootbowl.play();
+                rootbowl.play(0);
+                rootbowl.play(12);
+                rootbowl.play(5);
+                rootbowl.play(11);
+                rootbowl.play(3);
+                rootbowl.play(10);
+                rootbowl.play(0);
                 break;
             case 4:
-                rootbowl.play();
+                rootbowl.play(0);
                 break;
             case 5:
-                ((Bowl) neighbours.get(0)).play();
+                rootbowl.play(1);
                 break;
             case 6:
-                ((Bowl) neighbours.get(1)).play();
+                rootbowl.play(2);
                 turnShouldEnd = false;
                 break;
         }
