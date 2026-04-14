@@ -5,7 +5,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -18,6 +17,7 @@ public class BowlTests {
 
     Bowl neighbour;
     ArrayList<iPit> neighbours = new ArrayList<>();
+    ArrayList<iPit> bowls = new ArrayList<>();
 
     @BeforeEach
     public void rootbowlInitialization() {
@@ -27,8 +27,11 @@ public class BowlTests {
         startAmount = rootbowl.getAmount();
         owner = rootbowl.getOwner();
 
+        bowls.add(rootbowl);
+
         for (int i = 1; i < 14; i++) {
             neighbours.add(rootbowl.getNeighbour(i));
+            bowls.add(rootbowl.getNeighbour(i));
         }
     }
 
@@ -241,12 +244,12 @@ public class BowlTests {
     @Test
     public void testCaptureScenarioOne() { // Bowl and opposing bowl must be empty and kalaha received their stones
         int count = 0;
-
         Bowl captureInitializerBowl = (Bowl) rootbowl.getNeighbour(count);
         Bowl capturedPit = (Bowl) rootbowl.getNeighbour(12-count);
+        int[][] Scenario = captureScenarios(count);
+        int expectedAmountKalaha = Scenario[1][0];  //captureScenarios(count);
 
-        int expectedAmountKalaha = captureScenarios(count);
-
+        Arrays.stream(Scenario[0]).forEach(n -> ((Bowl) bowls.get(n)).play());
         int finalAmountOne = captureInitializerBowl.getAmount();
         int finalAmountTwo = capturedPit.getAmount();
         int finalAmountKalaha = kalaha.getAmount();
@@ -263,7 +266,9 @@ public class BowlTests {
         Bowl captureInitializerBowl = (Bowl) rootbowl.getNeighbour(count);
         Bowl capturedPit = (Bowl) rootbowl.getNeighbour(12-count);
 
-        int expectedAmountKalaha = captureScenarios(count);
+        int[][] Scenario = captureScenarios(count);
+        int expectedAmountKalaha = Scenario[1][0];
+        Arrays.stream(Scenario[0]).forEach(n -> ((Bowl) bowls.get(n)).play());
 
         int finalAmountOne = captureInitializerBowl.getAmount();
         int finalAmountTwo = capturedPit.getAmount();
@@ -281,7 +286,9 @@ public class BowlTests {
         Bowl captureInitializerBowl = (Bowl) rootbowl.getNeighbour(count);
         Bowl capturedPit = (Bowl) rootbowl.getNeighbour(12-count);
 
-        int expectedAmountKalaha = captureScenarios(count);
+        int[][] Scenario = captureScenarios(count);
+        int expectedAmountKalaha = Scenario[1][0];
+        Arrays.stream(Scenario[0]).forEach(n -> ((Bowl) bowls.get(n)).play());
 
         int finalAmountOne = captureInitializerBowl.getAmount();
         int finalAmountTwo = capturedPit.getAmount();
@@ -299,7 +306,9 @@ public class BowlTests {
         Bowl captureInitializerBowl = (Bowl) rootbowl.getNeighbour(count);
         Bowl capturedPit = (Bowl) rootbowl.getNeighbour(12-count);
 
-        int expectedAmountKalaha = captureScenarios(count);
+        int[][] Scenario = captureScenarios(count);
+        int expectedAmountKalaha = Scenario[1][0];
+        Arrays.stream(Scenario[0]).forEach(n -> ((Bowl) bowls.get(n)).play());
 
         int finalAmountOne = captureInitializerBowl.getAmount();
         int finalAmountTwo = capturedPit.getAmount();
@@ -317,7 +326,9 @@ public class BowlTests {
         Bowl captureInitializerBowl = (Bowl) rootbowl.getNeighbour(count);
         Bowl capturedPit = (Bowl) rootbowl.getNeighbour(12-count);
 
-        int expectedAmountKalaha = captureScenarios(count);
+        int[][] Scenario = captureScenarios(count);
+        int expectedAmountKalaha = Scenario[1][0];
+        Arrays.stream(Scenario[0]).forEach(n -> ((Bowl) bowls.get(n)).play());
 
         int finalAmountOne = captureInitializerBowl.getAmount();
         int finalAmountTwo = capturedPit.getAmount();
@@ -335,7 +346,9 @@ public class BowlTests {
         Bowl captureInitializerBowl = (Bowl) rootbowl.getNeighbour(count);
         Bowl capturedPit = (Bowl) rootbowl.getNeighbour(12-count);
 
-        int expectedAmountKalaha = captureScenarios(count);
+        int[][] Scenario = captureScenarios(count);
+        int expectedAmountKalaha = Scenario[1][0];
+        Arrays.stream(Scenario[0]).forEach(n -> ((Bowl) bowls.get(n)).play());
 
         int finalAmountOne = captureInitializerBowl.getAmount();
         int finalAmountTwo = capturedPit.getAmount();
@@ -346,73 +359,75 @@ public class BowlTests {
                 () -> Assertions.assertEquals(expectedAmountKalaha,finalAmountKalaha));
     }
 
-    private int captureScenarios(int count) {       // plays capture scenario for each of the six pits based on input. returns expected kalaha amount
-        int kalahaAmount = 99;
+    private int[][] captureScenarios(int count) {       // plays capture scenario for each of the six pits based on input. returns expected kalaha amount
+        return switch (count) {
+            case 0 -> new int[][]{{2, 0, 12, 1, 8, 4, 8, 2, 7, 8, 5}, {7}};
+            case 1 -> new int[][]{{2, 0, 12, 1, 8, 4, 8, 2, 7, 8, 3, 8, 5}, {15}};
+            case 2 -> new int[][]{{2, 0, 12, 2, 11, 0}, {6}};
+            case 3 -> new int[][]{{0, 12, 5, 11, 3, 10, 0}, {8}};
+            case 4 -> new int[][]{{4, 7, 0}, {8}};
+            case 5 -> new int[][]{{5, 10, 1}, {7}};
+            default -> new int[][]{{}, {}};
+        };
+    }
 
-        switch(count) {
-            case 0:
-                ((Bowl) neighbours.get(1)).play();
-                rootbowl.play();
-                ((Bowl) neighbours.get(11)).play();
-                neighbour.play();
-                ((Bowl) neighbours.get(7)).play();
-                ((Bowl) neighbours.get(3)).play();
-                ((Bowl) neighbours.get(7)).play();
-                ((Bowl) neighbours.get(1)).play();
-                ((Bowl) neighbours.get(6)).play();
-                ((Bowl) neighbours.get(7)).play();
-                ((Bowl) neighbours.get(4)).play();
-                kalahaAmount = 7;
-                break;
-            case 1:
-                ((Bowl) neighbours.get(1)).play();
-                rootbowl.play();
-                ((Bowl) neighbours.get(11)).play();
-                neighbour.play();
-                ((Bowl) neighbours.get(7)).play();
-                ((Bowl) neighbours.get(3)).play();
-                ((Bowl) neighbours.get(7)).play();
-                ((Bowl) neighbours.get(1)).play();
-                ((Bowl) neighbours.get(6)).play();
-                ((Bowl) neighbours.get(7)).play();
-                ((Bowl) neighbours.get(2)).play();
-                ((Bowl) neighbours.get(7)).play();
-                ((Bowl) neighbours.get(4)).play();
-                kalahaAmount = 15;
-                break;
-            case 2:
-                ((Bowl) neighbours.get(1)).play();
-                rootbowl.play();
-                ((Bowl) neighbours.get(11)).play();
-                ((Bowl) neighbours.get(1)).play();
-                ((Bowl) neighbours.get(10)).play();
-                rootbowl.play();
-                kalahaAmount = 6;
-                break;
-            case 3:
-                rootbowl.play();
-                ((Bowl) neighbours.get(11)).play();
-                ((Bowl) neighbours.get(4)).play();
-                ((Bowl) neighbours.get(10)).play();
-                ((Bowl) neighbours.get(2)).play();
-                ((Bowl) neighbours.get(9)).play();
-                rootbowl.play();
-                kalahaAmount = 8;
-                break;
-            case 4:
-                ((Bowl) neighbours.get(3)).play();
-                ((Bowl) neighbours.get(6)).play();
-                rootbowl.play();
-                kalahaAmount = 8;
-                break;
-            case 5:
-                ((Bowl) neighbours.get(4)).play();
-                ((Bowl) neighbours.get(9)).play();
-                ((Bowl) neighbours.get(0)).play();
-                kalahaAmount = 7;
-                break;
+    @ParameterizedTest
+    @ValueSource(ints = {0,1,2,3,4,5})
+    public void testGameEndCheckReturnsFalseWhenNoSideIsEmpty(int count) {
+        boolean gameIsOver;
+
+        gameIsOver = ((Bowl) rootbowl.getNeighbour(count)).play();
+
+        assert(!gameIsOver);
+    }
+
+    @Test
+    public void testGameEndCheckReturnsTrueWhenOpponentSideIsEmpty() {
+        Arrays.stream(endCheckScenarioOpponent).forEach(n -> ((Bowl) bowls.get(n)).play());
+        boolean check = (((Bowl) bowls.get(7)).play());
+
+        assert check;
+    }
+    private final int[] endCheckScenarioOpponent = {2,5,12,2,8,11,2,7,0,2,12,0,10,4,12,10,0,7,5,8,3,11,0,8,4,7,2,10,3,9,3,10,0,12,0,11,0,12};
+
+    @Test
+    public void testPlayerSideIsEmptiedAfterOpponentsSideWasEmpty() {
+        Arrays.stream(endCheckScenarioOpponent).forEach(n -> ((Bowl) bowls.get(n)).play());
+        ((Bowl) bowls.get(7)).play();
+
+        boolean emptySide = true;
+
+        for (int a = 0; a < 6; a++) {
+            if (bowls.get(a).getAmount() != 0) {
+                emptySide = false;
+            }
         }
 
-        return kalahaAmount;
+        assert emptySide;
+    }
+
+    @Test
+    public void testGameEndCheckReturnsTrueWhenPlayerSideIsEmpty() {
+        Arrays.stream(endCheckScenarioPlayer).forEach(n -> ((Bowl) bowls.get(n)).play());
+        boolean check = (((Bowl) bowls.get(2)).play());
+
+        assert check;
+    }
+    private final int[] endCheckScenarioPlayer = {2,5,8,7,4,10,5,3,9,5,4,5,0,5,2,10,4,5,3,5,1,8,5,4,5,3,7};
+
+    @Test
+    public void testOpponentSideIsEmptiedAfterPlayersSideWasEmpty() {
+        Arrays.stream(endCheckScenarioPlayer).forEach(n -> ((Bowl) bowls.get(n)).play());
+        ((Bowl) bowls.get(2)).play();
+
+        boolean emptySide = true;
+
+        for (int a = 7; a < 13; a++) {
+            if (bowls.get(a).getAmount() != 0) {
+                emptySide = false;
+            }
+        }
+
+        assert emptySide;
     }
 }

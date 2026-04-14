@@ -39,15 +39,29 @@ public class Bowl implements iPit{
         }
     }
 
-    public void play() {
+    public boolean play() {
+        boolean gameIsOver;
+
         if (owner.getHasTurn() && amount > 0) {
             boolean endTurn = neighbour.pass(amount, owner);
             amount = 0;
 
+            gameIsOver = (this.neighbour.checkGameIsOver(this, owner) ||
+                    this.neighbour.checkGameIsOver(this, owner.getOpponent()));
+
             if (endTurn) {
                 owner.switchTurn();
             }
+
+            if (gameIsOver) {
+                this.cleanUp();
+                return true;
+            }
+
+            return false;
         }
+
+        return false;
     }
 
     public boolean pass(int stones, Player player) { // Takes stones. checks for capture. Returns whether turn ends.
@@ -83,4 +97,31 @@ public class Bowl implements iPit{
             return temp_Amount;
         }
     }
+
+    public boolean checkGameIsOver(Bowl checkStarter, Player player){
+        if (this.amount != 0 && this.owner.equals(player)) {
+            return false;
+        } else {
+            if (this.equals(checkStarter)) {
+                return true;
+            }
+
+            return this.neighbour.checkGameIsOver(checkStarter, player);
+        }
+    }
+
+    public void cleanUp() {
+        neighbour.cleanUp(this.amount, this);
+        amount = 0;
+    }
+
+    public void cleanUp(int stones, Bowl cleanStarter) {
+        if (this.equals(cleanStarter)) {
+            return;
+        } else {
+            neighbour.cleanUp(stones + this.amount, cleanStarter);
+            amount = 0;
+        }
+    }
+
 }

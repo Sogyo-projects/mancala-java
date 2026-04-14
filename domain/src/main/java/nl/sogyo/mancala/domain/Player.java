@@ -3,6 +3,7 @@ package nl.sogyo.mancala.domain;
 public class Player {
     private final Player opponent;
     private boolean hasTurn;
+    public int score;
 
     Player() {
         this.opponent = new Player(this);
@@ -30,5 +31,9 @@ public class Player {
 
     boolean getHasTurn() {
         return hasTurn;
+    }
+
+    public void receiveScore(int score) {
+        this.score = score;
     }
 }

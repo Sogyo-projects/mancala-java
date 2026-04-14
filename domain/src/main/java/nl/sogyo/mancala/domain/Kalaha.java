@@ -62,4 +62,14 @@ public class Kalaha implements iPit {
 
         return capturedAmount;
     }
+
+    public boolean checkGameIsOver(Bowl checkStarter, Player player) {
+        return this.neighbour.checkGameIsOver(checkStarter, player);
+    }
+
+    public void cleanUp(int stones, Bowl cleanStarter) {
+        amount += stones;
+
+        neighbour.cleanUp(0, cleanStarter);
+    }
 }
