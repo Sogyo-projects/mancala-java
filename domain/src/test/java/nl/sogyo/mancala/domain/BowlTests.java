@@ -57,6 +57,11 @@ public class BowlTests {
         Assertions.assertInstanceOf(Player.class, owner);
     }
 
+    @Test
+    public void testRootbowlHasNeighbour() {
+        Assertions.assertInstanceOf(iPit.class, neighbour);
+    }
+
     @ParameterizedTest
     @ValueSource(ints = {0,1,2,3,4,5})
     public void testFirstSixNeighboursOfRootbowlHaveSameOwner(int count) {
