@@ -50,7 +50,7 @@ public class Bowl implements iPit{
         }
     }
 
-    public boolean pass(int stones, Player player) {
+    public boolean pass(int stones, Player player) { // Takes stones. checks for capture. Returns whether turn ends.
         if (stones >= 1) {
             amount += 1;
             if (amount == 1 && stones == 1 && player == owner) {
@@ -63,19 +63,24 @@ public class Bowl implements iPit{
     }
 
     private void initiateCapture() {
-        amount = 0;
+        int capture = neighbour.capture(1);
 
-        neighbour.capture(1);
+        if (capture == -1) {
+        } else {
+            amount = 0;
+        }
     }
 
     public int capture(int counter){
         if (counter != 0) {
             return neighbour.capture(counter + 1);
+        } else if (amount == 0) {
+            return -1;
+        } else {
+            int temp_Amount = amount; // stones amount buffer
+            amount = 0;
+
+            return temp_Amount;
         }
-
-        int temp_Amount = amount; // stones amount buffer
-        amount = 0;
-
-        return temp_Amount;
     }
 }

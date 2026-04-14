@@ -52,10 +52,14 @@ public class Kalaha implements iPit {
         int capturedAmount;
 
         counter *= -1; counter++;
+
         capturedAmount = neighbour.capture(counter);
 
-        amount += (1 + capturedAmount);
+        if (capturedAmount != -1) {
+            amount += (1 + capturedAmount);
+            return 0;
+        }
 
-        return 0;
+        return capturedAmount;
     }
 }
