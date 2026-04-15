@@ -1,41 +1,30 @@
 package nl.sogyo.mancala.domain;
 
-public class Kalaha implements iPit {
-    private int amount;
-    private final Player owner;
-    private final Bowl neighbour;
+public class Kalaha extends Pit {
 
-    Kalaha(int neighboursToGo, Bowl rootbowl, Player owner) {
-        this.amount = 0;
-        this.owner = owner;
+    protected Kalaha(int neighboursToGo, Bowl rootbowl, Player owner) {
+        super(owner, 0);
+
         if (neighboursToGo == 8) { this.neighbour = new Bowl(neighboursToGo - 1, rootbowl, owner.getOpponent());}
         else {
             this.neighbour = rootbowl;
         }
     }
 
-    public int getAmount() {
-        return this.amount;
-    }
+    protected Kalaha(int neighboursToGo, Bowl rootbowl, Player owner, int[] customBoard) {
+        super(owner, customBoard[14 - neighboursToGo]);
 
-    public Player getOwner() {
-        return this.owner;
-    }
-
-    public iPit getNeighbour(int count) {
-        if (count >= 1) {
-            return neighbour.getNeighbour(count - 1);
-        } else {
-            return this;
+        if (neighboursToGo == 8) { this.neighbour = new Bowl(neighboursToGo - 1, rootbowl, owner.getOpponent(), customBoard);}
+        else {
+            this.neighbour = rootbowl;
         }
     }
 
     public boolean pass(int stones, Player player) {
-        if (owner.equals(player)) {
+        if (this.getOwner().equals(player)) {
 
             if (stones >= 1) {
-                amount += 1;
-                owner.receiveScore(amount);
+                this.addStone();
 
                 if (stones == 1) {
                     return false;
@@ -57,8 +46,8 @@ public class Kalaha implements iPit {
         capturedAmount = neighbour.capture(counter);
 
         if (capturedAmount != -1) {
-            amount += (1 + capturedAmount);
-            owner.receiveScore(amount);
+            this.addStones(1 + capturedAmount);
+
             return 0;
         }
 
@@ -69,10 +58,25 @@ public class Kalaha implements iPit {
         return this.neighbour.checkGameIsOver(checkStarter, player);
     }
 
-    public void cleanUp(int stones, Bowl cleanStarter) {
-        amount += stones;
-        owner.receiveScore(amount);
+    @Override
+    protected int cleanUp(int stones, Bowl cleanStarter, Player owner) {
+        if(this.getOwner().equals(owner)) {
+            int totalBoardStones = neighbour.cleanUp(stones, cleanStarter, owner);
+            this.addStones(totalBoardStones);
+            return 0;
+        }
+        return neighbour.cleanUp(stones, cleanStarter, owner);
+    }
 
-        neighbour.cleanUp(0, cleanStarter);
+    @Override
+    protected void addStone() {
+        super.addStone();
+        this.getOwner().receiveScore(this.getAmount());
+    }
+
+    private void addStones(int stones) {
+        for (int i = 0; i < stones; i++) {
+            this.addStone();
+        }
     }
 }

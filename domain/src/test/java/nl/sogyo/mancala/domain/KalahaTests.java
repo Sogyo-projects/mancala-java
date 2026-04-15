@@ -12,9 +12,7 @@ public class KalahaTests {
     int amount;
     Player owner;
     Bowl neighbour;
-    iPit currentNeighbour;
-
-
+    Pit currentNeighbour;
 
     @BeforeEach
     public void initialization() {
@@ -68,7 +66,7 @@ public class KalahaTests {
     }
 
     @Test
-    public void testKalahaReceivesStonesAfterCapture() {
+    public void testKalahaReceivesStonesAfterCapture() throws InvalidPitnumberException {
 
         rootbowl.play(4);
         rootbowl.play(7);

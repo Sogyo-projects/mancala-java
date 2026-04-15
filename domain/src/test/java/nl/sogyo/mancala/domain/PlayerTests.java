@@ -14,7 +14,7 @@ public class PlayerTests {
     Player opponent;
 
     Bowl rootbowl;
-    ArrayList<iPit> bowls = new ArrayList<>();
+    ArrayList<Pit> bowls = new ArrayList<>();
 
     @BeforeEach
     public void playerInitialization() {
@@ -107,7 +107,7 @@ public class PlayerTests {
 
     @ParameterizedTest
     @ValueSource(ints = {0,1,2,3,4,5,6})
-    public void testPlayerTurnEndsBasedOnLastStoneLandingInBowl(int count) {
+    public void testPlayerTurnEndsBasedOnLastStoneLandingInBowl(int count) throws InvalidPitnumberException {
         int[][] turnEndScenario = turnEndScenarios(count);
         boolean expectedTurnEnd = (turnEndScenario[1][0] == 1);
 
@@ -134,7 +134,7 @@ public class PlayerTests {
 
     @ParameterizedTest
     @ValueSource(ints = {2,3,4,5})
-    public void testPlayerReceivesScoreAfterStonesPassThroughKalaha(int playedBowl) {
+    public void testPlayerReceivesScoreAfterStonesPassThroughKalaha(int playedBowl) throws InvalidPitnumberException {
         int initialScore = player.getScore();
 
         rootbowl.play(playedBowl);
@@ -148,7 +148,7 @@ public class PlayerTests {
 
     @ParameterizedTest
     @ValueSource(ints = {9,10,11,12})
-    public void testOpponentReceivesScoreAfterStonesPassThroughKalaha(int playedBowl) {
+    public void testOpponentReceivesScoreAfterStonesPassThroughKalaha(int playedBowl) throws InvalidPitnumberException {
         int initialScore = opponent.getScore();
         player.switchTurn();
 
@@ -164,7 +164,13 @@ public class PlayerTests {
     @ParameterizedTest
     @ValueSource(ints = {0,1})
     public void testPlayerAndOpponentHaveCorrectScoresAfterTwoGameEndScenarios(int count) {
-        Arrays.stream(endCheckScenarios[count]).forEach(n -> rootbowl.play(n));
+        Arrays.stream(endCheckScenarios[count]).forEach(n -> {
+            try {
+                rootbowl.play(n);
+            } catch (InvalidPitnumberException e) {
+                throw new RuntimeException(e);
+            }
+        });
 
         int playerEndScore = player.getScore();
         int playerKalahaAmount = bowls.get(6).getAmount();
