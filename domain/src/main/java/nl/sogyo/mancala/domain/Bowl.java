@@ -123,8 +123,3 @@ public class Bowl extends Pit{
     }
 }
 
-class InvalidPitnumberException extends Exception {
-    public InvalidPitnumberException(String message) {
-        super(message);
-    }
-}
