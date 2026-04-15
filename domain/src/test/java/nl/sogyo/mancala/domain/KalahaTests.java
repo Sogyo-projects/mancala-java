@@ -26,17 +26,17 @@ public class KalahaTests {
     }
 
     @Test
-    public void testKahalaCanBeCreated() {
+    public void testKalahaCanBeCreated() {
         Assertions.assertDoesNotThrow(() -> new Kalaha(0, rootbowl, owner));
     }
 
     @Test
-    public void testCreatedKahalalIsOfClassKahala() {
+    public void testCreatedKalahalIsOfClassKahala() {
         Assertions.assertInstanceOf(Kalaha.class, kalaha);
     }
 
     @Test
-    public void testKahalaCanReturnAmount() {
+    public void testKalahaCanReturnAmount() {
         Assertions.assertDoesNotThrow(() -> kalaha.getAmount());
     }
 
@@ -70,10 +70,10 @@ public class KalahaTests {
     @Test
     public void testKalahaReceivesStonesAfterCapture() {
 
-        rootbowl.play(1);
-        rootbowl.play(5);
-        rootbowl.play(10);
+        rootbowl.play(4);
+        rootbowl.play(7);
+        rootbowl.play(0);
 
-        assert(kalaha.getAmount() == 7);
+        assert(kalaha.getAmount() == 8);
     }
 }

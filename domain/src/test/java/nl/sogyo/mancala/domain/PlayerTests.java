@@ -7,14 +7,14 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class PlayerTests {
     Player player;
     Player opponent;
 
     Bowl rootbowl;
-    ArrayList<iPit> neighbours = new ArrayList<>();
-
+    ArrayList<iPit> bowls = new ArrayList<>();
 
     @BeforeEach
     public void playerInitialization() {
@@ -23,8 +23,10 @@ public class PlayerTests {
         player = rootbowl.getOwner();
         opponent = player.getOpponent();
 
+        bowls.add(rootbowl);
+
         for (int i = 1; i < 14; i++) {
-            neighbours.add(rootbowl.getNeighbour(i));
+            bowls.add(rootbowl.getNeighbour(i));
         }
     }
 
@@ -35,12 +37,11 @@ public class PlayerTests {
 
     @Test
     public void testPlayerObjectHasOpponent() {
-        Assertions.assertEquals(player, opponent.getOpponent());
+        Assertions.assertSame(player, opponent.getOpponent());
     }
 
     @Test
     public void testPlayerCanReturnHasTurn() {
-
         Assertions.assertDoesNotThrow(() -> player.getHasTurn());
     }
 
@@ -57,6 +58,20 @@ public class PlayerTests {
         boolean playerTwoHasTurn = opponent.getHasTurn();
 
         assert(playerOneHasTurn != playerTwoHasTurn);
+    }
+
+    @Test
+    public void testPlayerHasScoreZeroAfterCreation() {
+        int score = player.getScore();
+
+        assert(score == 0);
+    }
+
+    @Test
+    public void testOpponentHasScoreZeroAfterCreation() {
+        int score = player.getOpponent().getScore();
+
+        assert(score == 0);
     }
 
     @Test
@@ -78,75 +93,88 @@ public class PlayerTests {
         assert (playerOneStillHasTurn != playerTwoStillHasTurn);
     }
 
+    @Test
+    public void testPlayerThatDoesNotHaveTurnCanNotInitiateSwitchTurns() {
+        boolean opponentHadTurn = player.getOpponent().getHasTurn();
+        boolean playerHadTurn = player.getHasTurn();
+
+        player.getOpponent().switchTurn();
+
+        Assertions.assertAll(
+                () -> Assertions.assertEquals(opponentHadTurn, player.getOpponent().getHasTurn()),
+                () -> Assertions.assertEquals(playerHadTurn, player.getHasTurn()));
+    }
+
     @ParameterizedTest
     @ValueSource(ints = {0,1,2,3,4,5,6})
     public void testPlayerTurnEndsBasedOnLastStoneLandingInBowl(int count) {
-        boolean expectedTurnEnd = turnEndScenarios(count);
+        int[][] turnEndScenario = turnEndScenarios(count);
+        boolean expectedTurnEnd = (turnEndScenario[1][0] == 1);
+
+        for(int a : turnEndScenario[0]) {
+            rootbowl.play(a);
+        }
 
         assert(expectedTurnEnd != player.getHasTurn());
     }
 
-    private boolean turnEndScenarios(int count) {       // plays turn end scenario based on in which bowl the last stone is supposed to end for 'player'. Returns whether turn should end.
-        boolean turnShouldEnd = true;
+    private int[][] turnEndScenarios(int count) {       // plays turn end scenario based on in which bowl the last stone is supposed to end for 'player'. Returns whether turn should end.
+        return switch (count) {
+            case 0 -> new int[][]{{2, 0, 12, 1, 8, 4, 8, 2, 7, 8, 5}, {1}};             // array contains move list and turn end int (1 = true and vice versa)
+            case 1 -> new int[][]{{2, 0, 12, 1, 8, 4, 8, 2, 7, 8, 3, 8, 5}, {1}};
+            case 2 -> new int[][]{{2, 0, 12, 2, 11, 0}, {1}};
+            case 3 -> new int[][]{{0, 12, 5, 11, 3, 10, 0}, {1}};
+            case 4 -> new int[][]{{0}, {1}};
+            case 5 -> new int[][]{{1}, {1}};
+            case 6 -> new int[][]{{2}, {0}};
+            default -> new int[][]{{}, {}};
+        };
 
-        switch (count) {
-            case 0:
-                rootbowl.play(2);
-                rootbowl.play(0);
-                rootbowl.play(12);
-                rootbowl.play(1);
-                rootbowl.play(8);
-                rootbowl.play(4);
-                rootbowl.play(8);
-                rootbowl.play(2);
-                rootbowl.play(7);
-                rootbowl.play(8);
-                rootbowl.play(5);
-                break;
-            case 1:
-                rootbowl.play(2);
-                rootbowl.play(0);
-                rootbowl.play(12);
-                rootbowl.play(1);
-                rootbowl.play(8);
-                rootbowl.play(4);
-                rootbowl.play(8);
-                rootbowl.play(2);
-                rootbowl.play(7);
-                rootbowl.play(8);
-                rootbowl.play(3);
-                rootbowl.play(8);
-                rootbowl.play(5);
-                break;
-            case 2:
-                rootbowl.play(2);
-                rootbowl.play(0);
-                rootbowl.play(12);
-                rootbowl.play(2);
-                rootbowl.play(11);
-                rootbowl.play(0);
-                break;
-            case 3:
-                rootbowl.play(0);
-                rootbowl.play(12);
-                rootbowl.play(5);
-                rootbowl.play(11);
-                rootbowl.play(3);
-                rootbowl.play(10);
-                rootbowl.play(0);
-                break;
-            case 4:
-                rootbowl.play(0);
-                break;
-            case 5:
-                rootbowl.play(1);
-                break;
-            case 6:
-                rootbowl.play(2);
-                turnShouldEnd = false;
-                break;
-        }
-
-        return turnShouldEnd;
     }
+
+    @ParameterizedTest
+    @ValueSource(ints = {2,3,4,5})
+    public void testPlayerReceivesScoreAfterStonesPassThroughKalaha(int playedBowl) {
+        int initialScore = player.getScore();
+
+        rootbowl.play(playedBowl);
+
+        int finalScore = player.getScore();
+        int finalKalahaAmount = bowls.get(6).getAmount();
+        Assertions.assertAll(
+                () -> Assertions.assertNotEquals(finalScore, initialScore),
+                () -> Assertions.assertEquals(finalScore, finalKalahaAmount));
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {9,10,11,12})
+    public void testOpponentReceivesScoreAfterStonesPassThroughKalaha(int playedBowl) {
+        int initialScore = opponent.getScore();
+        player.switchTurn();
+
+        rootbowl.play(playedBowl);
+
+        int finalScore = opponent.getScore();
+        int finalKalahaAmount = bowls.get(13).getAmount();
+        Assertions.assertAll(
+                () -> Assertions.assertNotEquals(finalScore, initialScore),
+                () -> Assertions.assertEquals(finalScore, finalKalahaAmount));
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {0,1})
+    public void testPlayerAndOpponentHaveCorrectScoresAfterTwoGameEndScenarios(int count) {
+        Arrays.stream(endCheckScenarios[count]).forEach(n -> rootbowl.play(n));
+
+        int playerEndScore = player.getScore();
+        int playerKalahaAmount = bowls.get(6).getAmount();
+        int opponentEndScore = opponent.getScore();
+        int opponentKalahaAmount = bowls.get(13).getAmount();
+
+        Assertions.assertAll(
+                () -> Assertions.assertEquals(playerKalahaAmount, playerEndScore),
+                () -> Assertions.assertEquals(opponentKalahaAmount, opponentEndScore),
+                () -> Assertions.assertEquals(48, playerEndScore+opponentEndScore));
+    }
+    private final int[][] endCheckScenarios = {{2,5,8,7,4,10,5,3,9,5,4,5,0,5,2,10,4,5,3,5,1,8,5,4,5,3,7,2}, {2,5,12,2,8,11,2,7,0,2,12,0,10,4,12,10,0,7,5,8,3,11,0,8,4,7,2,10,3,9,3,10,0,12,0,11,0,12,7}};
 }

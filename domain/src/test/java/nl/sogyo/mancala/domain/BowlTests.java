@@ -13,11 +13,10 @@ public class BowlTests {
     Kalaha kalaha;
     Player owner;
 
-    //ArrayList<iPit> neighbours = new ArrayList<>();
     ArrayList<iPit> bowls = new ArrayList<>();
 
     @BeforeEach
-    public void rootbowlInitialization() {
+    public void Initialization() {
         rootbowl = new Bowl();
         kalaha = (Kalaha) rootbowl.getNeighbour(6);
         owner = rootbowl.getOwner();
@@ -25,7 +24,6 @@ public class BowlTests {
         bowls.add(rootbowl);
 
         for (int i = 1; i < 14; i++) {
-            //neighbours.add(rootbowl.getNeighbour(i));
             bowls.add(rootbowl.getNeighbour(i));
         }
     }
@@ -57,7 +55,22 @@ public class BowlTests {
 
     @Test
     public void testRootbowlHasNeighbour() {
-        Assertions.assertInstanceOf(iPit.class, rootbowl.getNeighbour(1));
+        Assertions.assertInstanceOf(Bowl.class, rootbowl.getNeighbour(1));
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {0,1,2,3,4})
+    public void testRootbowlHasFiveNeighboursOfTypeBowl(int count) {
+        iPit currentNeighbour = bowls.get(count+1);
+
+        Assertions.assertInstanceOf(Bowl.class, currentNeighbour);
+    }
+
+    @Test
+    public void testSixthNeighbourIsAKalaha() {
+        iPit currentNeighbour = bowls.get(6);
+
+        Assertions.assertInstanceOf(Kalaha.class, currentNeighbour);
     }
 
     @ParameterizedTest
@@ -68,6 +81,21 @@ public class BowlTests {
         currentNeighbourOwner = currentNeighbour.getOwner();
 
         Assertions.assertSame(owner,currentNeighbourOwner);
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {7,8,9,10,11,12})
+    public void testNeighboursSevenUntilTwelveAreOfTypeBowl(int count) {
+        iPit testedNeighbour = bowls.get(count);
+
+        Assertions.assertInstanceOf(Bowl.class, testedNeighbour);
+    }
+
+    @Test
+    public void testThirteenthNeighbourIsOfTypeKalaha() {
+        iPit testedNeighbour = bowls.get(13);
+
+        Assertions.assertInstanceOf(Kalaha.class, testedNeighbour);
     }
 
     @ParameterizedTest
@@ -82,37 +110,21 @@ public class BowlTests {
     }
 
     @ParameterizedTest
-    @ValueSource(ints = {6,7,8,9,10,11,12})
+    @ValueSource(ints = {7,8,9,10,11,12,13})
     public void testNeighboursNumberSevenUntilThirteenAllHaveADifferentOwnerThanRootbowl(int count) {
-        iPit currentNeighbour = bowls.get(count+1);
+        iPit currentNeighbour = bowls.get(count);
         Player currentNeighbourOwner = currentNeighbour.getOwner();
 
         Assertions.assertNotSame(owner,currentNeighbourOwner);
     }
 
     @ParameterizedTest
-    @ValueSource(ints = {0,1,2,3,4})
-    public void testRootbowlHasFiveNeighboursOfTypeBowl(int count) {
-        iPit currentNeighbour = bowls.get(count+1);
-
-        Assertions.assertInstanceOf(Bowl.class, currentNeighbour);
-    }
-
-    @ParameterizedTest
-    @ValueSource(ints = {0,1,2,3,4,6,7,8,9,10,11})
-    public void testRootbowlNeighboursOneUpToSixAndSevenUpToThirteenGetAmountEachReturnFourAfterRootbowlCreation(int count) {
-        int currentNeighbourAmount;
-        iPit currentNeighbour = bowls.get(count+1);
-        currentNeighbourAmount = currentNeighbour.getAmount();
+    @ValueSource(ints = {0,1,2,3,4,5,7,8,9,10,11,12})
+    public void testBowlsOneUpToSixAndEightUpToThirteenGetAmountEachReturnFourAfterRootbowlCreation(int count) {
+        iPit currentNeighbour = bowls.get(count);
+        int currentNeighbourAmount = currentNeighbour.getAmount();
 
         assert(4 == currentNeighbourAmount);
-    }
-
-    @Test
-    public void testSixthNeighbourIsAKalaha() {
-        iPit currentNeighbour = bowls.get(6);
-
-        Assertions.assertInstanceOf(Kalaha.class, currentNeighbour);
     }
 
     @ParameterizedTest
@@ -128,21 +140,12 @@ public class BowlTests {
     @ParameterizedTest
     @ValueSource(ints = {0,1,2,3,4,5,7,8,9,10,11,12})
     public void testNeighbourReceivedAStoneAfterPlaying(int count) {
-        Bowl currentBowl;
-        iPit nextBowl;
-        int initialAmount;
-
-        if (count == 0) {
-            currentBowl = rootbowl;
-        } else {
-            currentBowl = (Bowl) bowls.get(count);
-        }
-        nextBowl = currentBowl.getNeighbour(1);
-        initialAmount = nextBowl.getAmount();
-
-        if (count > 6) {
+        iPit nextBowl = rootbowl.getNeighbour(count + 1);
+        int initialAmount = nextBowl.getAmount();
+        if (count > 6) { // when other board side is reached, need to switch turns first
             rootbowl.getOwner().switchTurn();
         }
+
         rootbowl.play(count);
 
         Assertions.assertEquals((initialAmount + 1), nextBowl.getAmount());
@@ -150,30 +153,31 @@ public class BowlTests {
 
     @Test
     public void testStoneAmountsAfterSpecificPlayOrderDirectlyPlayedAfterCreationOfBowls() {
+        int[] expectedResults = {0,0,6,0,7,6,2,5,5,5,4,4,4,0};
 
         rootbowl.play(0);
         bowls.get(8).getOwner().switchTurn();
         rootbowl.play(1);
         rootbowl.play(3);
-
-        int[] expectedResults = {0,0,6,0,7,6,2,5,5,5,4,4,4,0};
-        int[] results = {rootbowl.getAmount(),
-                bowls.get(1).getAmount(),
-                bowls.get(2).getAmount(),
-                bowls.get(3).getAmount(),
-                bowls.get(4).getAmount(),
-                bowls.get(5).getAmount(),
-                bowls.get(6).getAmount(),
-                bowls.get(7).getAmount(),
-                bowls.get(8).getAmount(),
-                bowls.get(9).getAmount(),
-                bowls.get(10).getAmount(),
-                bowls.get(11).getAmount(),
-                bowls.get(12).getAmount(),
-                bowls.get(13).getAmount()
-        };
+        int[] results = getBoardState();
 
         assert(Arrays.equals(expectedResults, results));
+    }
+
+    @Test
+    public void testPlayOnEmptyPitDoesNotChangeGameState() {
+        int[] expectedBoardState = {4,4,0,5,5,5,1,4,4,4,4,4,4,0};
+
+        rootbowl.play(2);
+        boolean hasTurn = owner.getHasTurn();
+        rootbowl.play(2);
+        boolean stillHasTurn = owner.getHasTurn();
+
+        int[] boardState = getBoardState();
+
+        Assertions.assertAll(
+                () -> Assertions.assertArrayEquals(expectedBoardState, boardState),
+                () -> Assertions.assertEquals(hasTurn, stillHasTurn));
     }
 
     @Test
@@ -385,6 +389,28 @@ public class BowlTests {
     }
 
     @Test
+    public void testPlayersKalahaReceivedStonesAfterHisSideEmptied() {
+        Arrays.stream(endCheckScenarioOpponent).forEach(n -> rootbowl.play(n));
+        int[] boardState = getBoardState();
+        int kalahaInitialAmount = boardState[6];
+        int toBeSummedAmount =  boardState[0] + boardState[1] + boardState[2] + boardState[3] + boardState[5]; // exclude 4 since it will be captured in the next (last) turn
+
+        rootbowl.play(7);
+
+        int kalahaFinalAmount = bowls.get(6).getAmount();
+        Assertions.assertEquals((toBeSummedAmount + kalahaInitialAmount), kalahaFinalAmount);
+    }
+
+    @Test
+    public void testKalahasTogetherContain48StonesAfterPlayerCleanup(){
+        Arrays.stream(endCheckScenarioOpponent).forEach(n -> rootbowl.play(n));
+        rootbowl.play(7);
+
+        int sumKalahas = getBoardState()[6] + getBoardState()[13];
+        Assertions.assertEquals(48, sumKalahas);
+    }
+
+    @Test
     public void testGameEndCheckReturnsTrueWhenPlayerSideIsEmpty() {
         Arrays.stream(endCheckScenarioPlayer).forEach(n -> rootbowl.play(n));
         boolean check = rootbowl.play(2);
@@ -407,5 +433,46 @@ public class BowlTests {
         }
 
         assert emptySide;
+    }
+
+    @Test
+    public void testOpponentsKalahaReceivedStonesAfterHisSideWasEmptied() {
+        Arrays.stream(endCheckScenarioPlayer).forEach(n -> rootbowl.play(n));
+        int[] boardState = getBoardState();
+        int kalahaInitialAmount = boardState[13];
+        int toBeSummedAmount =  boardState[7] + boardState[8] + boardState[10] + boardState[11] + boardState[12]; // exclude 9 since it will be captured in the next (last) turn
+
+        rootbowl.play(2);
+
+        int kalahaFinalAmount = bowls.get(13).getAmount();
+        Assertions.assertEquals((toBeSummedAmount + kalahaInitialAmount), kalahaFinalAmount);
+    }
+
+    @Test
+    public void testKalahasTogetherContain48StonesAfterOpponentCleanup(){
+        Arrays.stream(endCheckScenarioPlayer).forEach(n -> rootbowl.play(n));
+        rootbowl.play(2);
+
+        int sumKalahas = getBoardState()[6] + getBoardState()[13];
+        Assertions.assertEquals(48, sumKalahas);
+    }
+
+    // Auxiliary functions
+    private int[] getBoardState() {
+        return new int[]{rootbowl.getAmount(),
+                bowls.get(1).getAmount(),
+                bowls.get(2).getAmount(),
+                bowls.get(3).getAmount(),
+                bowls.get(4).getAmount(),
+                bowls.get(5).getAmount(),
+                bowls.get(6).getAmount(),
+                bowls.get(7).getAmount(),
+                bowls.get(8).getAmount(),
+                bowls.get(9).getAmount(),
+                bowls.get(10).getAmount(),
+                bowls.get(11).getAmount(),
+                bowls.get(12).getAmount(),
+                bowls.get(13).getAmount()
+        };
     }
 }
