@@ -5,13 +5,13 @@ public class Bowl implements iPit{
     private final Player owner;
     private final iPit neighbour;
 
-    Bowl() {
+    public Bowl() {
         this.amount = 4;
         this.owner = new Player();
         this.neighbour = new Bowl(13, this, owner);
     }
 
-    Bowl(int neighboursToGo, Bowl rootbowl, Player owner) {
+    protected Bowl(int neighboursToGo, Bowl rootbowl, Player owner) {
         this.amount = 4;
         this.owner = owner;
         if (neighboursToGo == 9 || neighboursToGo == 2) {
@@ -19,23 +19,6 @@ public class Bowl implements iPit{
         }
         else {
             this.neighbour = new Bowl(neighboursToGo - 1, rootbowl, owner);
-        }
-    }
-
-    public int getAmount() {
-        return this.amount;
-    }
-
-    public Player getOwner() {
-        return this.owner;
-    }
-
-    public iPit getNeighbour(int count) {
-        if (count >= 1) {
-            return neighbour.getNeighbour(count - 1);
-        }
-        else {      // case count == 0;
-            return this;
         }
     }
 
@@ -53,18 +36,16 @@ public class Bowl implements iPit{
             gameIsOver = (this.neighbour.checkGameIsOver(this, owner) ||
                     this.neighbour.checkGameIsOver(this, owner.getOpponent()));
 
-            if (endTurn) {
-                owner.switchTurn();
-            }
-
             if (gameIsOver) {
                 this.initiateCleanUp();
                 return true;
             }
 
+            if (endTurn) {
+                owner.switchTurn();
+            }
             return false;
         }
-
         return false;
     }
 
@@ -76,7 +57,6 @@ public class Bowl implements iPit{
             }
             return neighbour.pass(stones - 1, player);
         }
-
         return true;
     }
 
@@ -122,6 +102,23 @@ public class Bowl implements iPit{
         if (!this.equals(cleanStarter)) {
             neighbour.cleanUp(stones + this.amount, cleanStarter);
             amount = 0;
+        }
+    }
+
+    public int getAmount() {
+        return this.amount;
+    }
+
+    public Player getOwner() {
+        return this.owner;
+    }
+
+    public iPit getNeighbour(int count) {
+        if (count >= 1) {
+            return neighbour.getNeighbour(count - 1);
+        }
+        else {      // case count == 0;
+            return this;
         }
     }
 

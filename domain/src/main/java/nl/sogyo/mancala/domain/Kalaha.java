@@ -35,6 +35,7 @@ public class Kalaha implements iPit {
 
             if (stones >= 1) {
                 amount += 1;
+                owner.receiveScore(amount);
 
                 if (stones == 1) {
                     return false;
@@ -57,6 +58,7 @@ public class Kalaha implements iPit {
 
         if (capturedAmount != -1) {
             amount += (1 + capturedAmount);
+            owner.receiveScore(amount);
             return 0;
         }
 
@@ -69,6 +71,7 @@ public class Kalaha implements iPit {
 
     public void cleanUp(int stones, Bowl cleanStarter) {
         amount += stones;
+        owner.receiveScore(amount);
 
         neighbour.cleanUp(0, cleanStarter);
     }
