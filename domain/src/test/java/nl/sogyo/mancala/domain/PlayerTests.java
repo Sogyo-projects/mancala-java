@@ -167,7 +167,7 @@ public class PlayerTests {
         Arrays.stream(endCheckScenarios[count]).forEach(n -> {
             try {
                 rootbowl.play(n);
-            } catch (InvalidPitNumberException e) {
+            } catch (InvalidPitNumberException | BowlIsEmptyException | BowlNotOwnedException e) {
                 throw new RuntimeException(e);
             }
         });
