@@ -105,10 +105,7 @@ public class Bowl extends Pit {
         } else if (this.getAmount() == 0) {
             return -1;
         } else {
-            int temp_Amount = this.getAmount(); // stones amount buffer
-            this.emptyStones();
-
-            return temp_Amount;
+            return this.emptyStones();
         }
     }
 

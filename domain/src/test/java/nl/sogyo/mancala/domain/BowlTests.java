@@ -167,30 +167,24 @@ public class BowlTests {
     }
 
     @Test
-    public void testPlayOnEmptyPitDoesNotChangeGameState() throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
-        int[] expectedBoardState = {4,4,0,5,5,5,1,4,4,4,4,4,4,0};
-
+    public void testPlayOnEmptyPitThrowsException() throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
         rootbowl.play(2);
-        boolean hasTurn = owner.getHasTurn();
-        rootbowl.play(2);
-        boolean stillHasTurn = owner.getHasTurn();
 
-        int[] boardState = getBoardState(rootbowl);
-
-        Assertions.assertAll(
-                () -> Assertions.assertArrayEquals(expectedBoardState, boardState),
-                () -> Assertions.assertEquals(hasTurn, stillHasTurn));
+        Assertions.assertThrows(BowlIsEmptyException.class, () -> rootbowl.play(2));
     }
 
     @Test
     public void testKalahaOfOpponentIsSkippedDuringPlayersPlay() throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
         Kalaha kalahaOpponent = (Kalaha) bowls.get(13);
 
-        rootbowl.play(0);
         rootbowl.play(1);
+        owner.getOpponent().switchTurn();
         rootbowl.play(2);
+        owner.getOpponent().switchTurn();
         rootbowl.play(3);
+        owner.getOpponent().switchTurn();
         rootbowl.play(4);
+        owner.getOpponent().switchTurn();
         rootbowl.play(5);
 
         Assertions.assertEquals(0, kalahaOpponent.getAmount());
