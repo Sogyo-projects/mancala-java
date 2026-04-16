@@ -1,10 +1,12 @@
 package nl.sogyo.mancala.domain;
 
+import org.jooq.lambda.Unchecked;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -129,7 +131,7 @@ public class BowlTests {
 
     @ParameterizedTest
     @ValueSource(ints = {0,1,2,3,4,5,7,8,9,10,11,12})
-    public void testBowlAmountIsZeroAfterPlaying(int count) throws InvalidPitnumberException {
+    public void testBowlAmountIsZeroAfterPlaying(int count) throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
         if (count > 6) {
             rootbowl.getOwner().switchTurn();
         }
@@ -139,7 +141,7 @@ public class BowlTests {
 
     @ParameterizedTest
     @ValueSource(ints = {0,1,2,3,4,5,7,8,9,10,11,12})
-    public void testNeighbourReceivedAStoneAfterPlaying(int count) throws InvalidPitnumberException {
+    public void testNeighbourReceivedAStoneAfterPlaying(int count) throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
         Pit nextBowl = rootbowl.getNeighbour(count + 1);
         int initialAmount = nextBowl.getAmount();
         if (count > 6) { // when other board side is reached, need to switch turns first
@@ -152,7 +154,7 @@ public class BowlTests {
     }
 
     @Test
-    public void testStoneAmountsAfterSpecificPlayOrderDirectlyPlayedAfterCreationOfBowls() throws InvalidPitnumberException {
+    public void testStoneAmountsAfterSpecificPlayOrderDirectlyPlayedAfterCreationOfBowls() throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
         int[] expectedResults = {0,0,6,0,7,6,2,5,5,5,4,4,4,0};
 
         rootbowl.play(0);
@@ -165,7 +167,7 @@ public class BowlTests {
     }
 
     @Test
-    public void testPlayOnEmptyPitDoesNotChangeGameState() throws InvalidPitnumberException {
+    public void testPlayOnEmptyPitDoesNotChangeGameState() throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
         int[] expectedBoardState = {4,4,0,5,5,5,1,4,4,4,4,4,4,0};
 
         rootbowl.play(2);
@@ -181,7 +183,7 @@ public class BowlTests {
     }
 
     @Test
-    public void testKalahaOfOpponentIsSkippedDuringPlayersPlay() throws InvalidPitnumberException {
+    public void testKalahaOfOpponentIsSkippedDuringPlayersPlay() throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
         Kalaha kalahaOpponent = (Kalaha) bowls.get(13);
 
         rootbowl.play(0);
@@ -195,7 +197,7 @@ public class BowlTests {
     }
 
     @Test
-    public void testDontInitiateCaptureWhenBowlIsNotOwnedByCurrentPlayer() throws InvalidPitnumberException {
+    public void testDontInitiateCaptureWhenBowlIsNotOwnedByCurrentPlayer() throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
         Bowl eleventhNeighbour = (Bowl) bowls.get(11);
 
         rootbowl.play(1);
@@ -213,7 +215,7 @@ public class BowlTests {
     }
 
     @Test
-    public void testAnOpposingEmptyBowlCanNotBeCaptured() throws InvalidPitnumberException {
+    public void testAnOpposingEmptyBowlCanNotBeCaptured() throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
         Bowl fifthNeighbour = (Bowl) bowls.get(5);
 
         rootbowl.play(5);
@@ -234,8 +236,18 @@ public class BowlTests {
         Arrays.stream(Scenario[0]).forEach(n -> {
             try {
                 rootbowl.play(n);
-            } catch (InvalidPitnumberException e) {
-                throw new RuntimeException(e);
+            } catch (InvalidPitNumberException e) {
+                System.out.println("Invalid pit number exception.");
+                e.printStackTrace();
+                assert(false);
+            } catch (BowlIsEmptyException e) {
+                System.out.println("Bowl is empty exception.");
+                e.printStackTrace();
+                assert(false);
+            } catch (BowlNotOwnedException e) {
+                System.out.println("Bowl not owned exception.");
+                e.printStackTrace();
+                assert(false);
             }
         });
         int finalAmountOne = captureInitializerBowl.getAmount();
@@ -256,13 +268,7 @@ public class BowlTests {
 
         int[][] Scenario = captureScenarios(count);
         int expectedAmountKalaha = Scenario[1][0];
-        Arrays.stream(Scenario[0]).forEach(n -> {
-            try {
-                rootbowl.play(n);
-            } catch (InvalidPitnumberException e) {
-                throw new RuntimeException(e);
-            }
-        });
+        Arrays.stream(Scenario[0]).forEach(Unchecked.intConsumer(n -> rootbowl.play(n)));
 
         int finalAmountOne = captureInitializerBowl.getAmount();
         int finalAmountTwo = capturedPit.getAmount();
@@ -282,13 +288,7 @@ public class BowlTests {
 
         int[][] Scenario = captureScenarios(count);
         int expectedAmountKalaha = Scenario[1][0];
-        Arrays.stream(Scenario[0]).forEach(n -> {
-            try {
-                rootbowl.play(n);
-            } catch (InvalidPitnumberException e) {
-                throw new RuntimeException(e);
-            }
-        });
+        Arrays.stream(Scenario[0]).forEach(Unchecked.intConsumer(n -> rootbowl.play(n)));
 
         int finalAmountOne = captureInitializerBowl.getAmount();
         int finalAmountTwo = capturedPit.getAmount();
@@ -308,13 +308,7 @@ public class BowlTests {
 
         int[][] Scenario = captureScenarios(count);
         int expectedAmountKalaha = Scenario[1][0];
-        Arrays.stream(Scenario[0]).forEach(n -> {
-            try {
-                rootbowl.play(n);
-            } catch (InvalidPitnumberException e) {
-                throw new RuntimeException(e);
-            }
-        });
+        Arrays.stream(Scenario[0]).forEach(Unchecked.intConsumer(n -> rootbowl.play(n)));
 
         int finalAmountOne = captureInitializerBowl.getAmount();
         int finalAmountTwo = capturedPit.getAmount();
@@ -334,13 +328,7 @@ public class BowlTests {
 
         int[][] Scenario = captureScenarios(count);
         int expectedAmountKalaha = Scenario[1][0];
-        Arrays.stream(Scenario[0]).forEach(n -> {
-            try {
-                rootbowl.play(n);
-            } catch (InvalidPitnumberException e) {
-                throw new RuntimeException(e);
-            }
-        });
+        Arrays.stream(Scenario[0]).forEach(Unchecked.intConsumer(n -> rootbowl.play(n)));
 
         int finalAmountOne = captureInitializerBowl.getAmount();
         int finalAmountTwo = capturedPit.getAmount();
@@ -360,13 +348,7 @@ public class BowlTests {
 
         int[][] Scenario = captureScenarios(count);
         int expectedAmountKalaha = Scenario[1][0];
-        Arrays.stream(Scenario[0]).forEach(n -> {
-            try {
-                rootbowl.play(n);
-            } catch (InvalidPitnumberException e) {
-                throw new RuntimeException(e);
-            }
-        });
+        Arrays.stream(Scenario[0]).forEach(Unchecked.intConsumer(n -> rootbowl.play(n)));
 
         int finalAmountOne = captureInitializerBowl.getAmount();
         int finalAmountTwo = capturedPit.getAmount();
@@ -391,7 +373,7 @@ public class BowlTests {
 
     @ParameterizedTest
     @ValueSource(ints = {0,1,2,3,4,5})
-    public void testGameEndCheckReturnsFalseWhenNoSideIsEmpty(int count) throws InvalidPitnumberException {
+    public void testGameEndCheckReturnsFalseWhenNoSideIsEmpty(int count) throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
         boolean gameIsOver;
 
         gameIsOver = rootbowl.play(count);
@@ -400,14 +382,8 @@ public class BowlTests {
     }
 
     @Test
-    public void testGameEndCheckReturnsTrueWhenOpponentSideIsEmpty() throws InvalidPitnumberException {
-        Arrays.stream(endCheckScenarioOpponent).forEach(n -> {
-            try {
-                rootbowl.play(n);
-            } catch (InvalidPitnumberException e) {
-                throw new RuntimeException(e);
-            }
-        });
+    public void testGameEndCheckReturnsTrueWhenOpponentSideIsEmpty() throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
+        Arrays.stream(endCheckScenarioOpponent).forEach(Unchecked.intConsumer(n -> rootbowl.play(n)));
         boolean check = rootbowl.play(7);
 
         assert check;
@@ -415,14 +391,8 @@ public class BowlTests {
     private final int[] endCheckScenarioOpponent = {2,5,12,2,8,11,2,7,0,2,12,0,10,4,12,10,0,7,5,8,3,11,0,8,4,7,2,10,3,9,3,10,0,12,0,11,0,12};
 
     @Test
-    public void testPlayerSideIsEmptiedAfterOpponentsSideWasEmpty() throws InvalidPitnumberException {
-        Arrays.stream(endCheckScenarioOpponent).forEach(n -> {
-            try {
-                rootbowl.play(n);
-            } catch (InvalidPitnumberException e) {
-                throw new RuntimeException(e);
-            }
-        });
+    public void testPlayerSideIsEmptiedAfterOpponentsSideWasEmpty() throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
+        Arrays.stream(endCheckScenarioOpponent).forEach(Unchecked.intConsumer(n -> rootbowl.play(n)));
         rootbowl.play(7);
 
         boolean emptySide = true;
@@ -438,14 +408,8 @@ public class BowlTests {
     }
 
     @Test
-    public void testPlayersKalahaReceivedStonesAfterHisSideEmptied() throws InvalidPitnumberException {
-        Arrays.stream(endCheckScenarioOpponent).forEach(n -> {
-            try {
-                rootbowl.play(n);
-            } catch (InvalidPitnumberException e) {
-                throw new RuntimeException(e);
-            }
-        });
+    public void testPlayersKalahaReceivedStonesAfterHisSideEmptied() throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
+        Arrays.stream(endCheckScenarioOpponent).forEach(Unchecked.intConsumer(n -> rootbowl.play(n)));
         int[] boardState = getBoardState(rootbowl);
         int kalahaInitialAmount = boardState[6];
         int toBeSummedAmount =  boardState[0] + boardState[1] + boardState[2] + boardState[3] + boardState[5]; // exclude 4 since it will be captured in the next (last) turn
@@ -457,14 +421,8 @@ public class BowlTests {
     }
 
     @Test
-    public void testKalahasTogetherContain48StonesAfterPlayerCleanup() throws InvalidPitnumberException {
-        Arrays.stream(endCheckScenarioOpponent).forEach(n -> {
-            try {
-                rootbowl.play(n);
-            } catch (InvalidPitnumberException e) {
-                throw new RuntimeException(e);
-            }
-        });
+    public void testKalahasTogetherContain48StonesAfterPlayerCleanup() throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
+        Arrays.stream(endCheckScenarioOpponent).forEach(Unchecked.intConsumer(n -> rootbowl.play(n)));
         rootbowl.play(7);
 
         int sumKalahas = getBoardState(rootbowl)[6] + getBoardState(rootbowl)[13];
@@ -472,14 +430,8 @@ public class BowlTests {
     }
 
     @Test
-    public void testGameEndCheckReturnsTrueWhenPlayerSideIsEmpty() throws InvalidPitnumberException {
-        Arrays.stream(endCheckScenarioPlayer).forEach(n -> {
-            try {
-                rootbowl.play(n);
-            } catch (InvalidPitnumberException e) {
-                throw new RuntimeException(e);
-            }
-        });
+    public void testGameEndCheckReturnsTrueWhenPlayerSideIsEmpty() throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
+        Arrays.stream(endCheckScenarioPlayer).forEach(Unchecked.intConsumer(n -> rootbowl.play(n)));
         boolean check = rootbowl.play(2);
 
         assert check;
@@ -487,14 +439,8 @@ public class BowlTests {
     private final int[] endCheckScenarioPlayer = {2,5,8,7,4,10,5,3,9,5,4,5,0,5,2,10,4,5,3,5,1,8,5,4,5,3,7};
 
     @Test
-    public void testOpponentSideIsEmptiedAfterPlayersSideWasEmpty() throws InvalidPitnumberException {
-        Arrays.stream(endCheckScenarioPlayer).forEach(n -> {
-            try {
-                rootbowl.play(n);
-            } catch (InvalidPitnumberException e) {
-                throw new RuntimeException(e);
-            }
-        });
+    public void testOpponentSideIsEmptiedAfterPlayersSideWasEmpty() throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
+        Arrays.stream(endCheckScenarioPlayer).forEach(Unchecked.intConsumer(n -> rootbowl.play(n)));
         rootbowl.play(2);
 
         boolean emptySide = true;
@@ -510,14 +456,8 @@ public class BowlTests {
     }
 
     @Test
-    public void testOpponentsKalahaReceivedStonesAfterHisSideWasEmptied() throws InvalidPitnumberException {
-        Arrays.stream(endCheckScenarioPlayer).forEach(n -> {
-            try {
-                rootbowl.play(n);
-            } catch (InvalidPitnumberException e) {
-                throw new RuntimeException(e);
-            }
-        });
+    public void testOpponentsKalahaReceivedStonesAfterHisSideWasEmptied() throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
+        Arrays.stream(endCheckScenarioPlayer).forEach(Unchecked.intConsumer(n -> rootbowl.play(n)));
         int[] boardState = getBoardState(rootbowl);
         int kalahaInitialAmount = boardState[13];
         int toBeSummedAmount =  boardState[7] + boardState[8] + boardState[10] + boardState[11] + boardState[12]; // exclude 9 since it will be captured in the next (last) turn
@@ -529,11 +469,11 @@ public class BowlTests {
     }
 
     @Test
-    public void testKalahasTogetherContain48StonesAfterOpponentCleanup() throws InvalidPitnumberException {
+    public void testKalahasTogetherContain48StonesAfterOpponentCleanup() throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
         Arrays.stream(endCheckScenarioPlayer).forEach(n -> {
             try {
                 rootbowl.play(n);
-            } catch (InvalidPitnumberException e) {
+            } catch (InvalidPitNumberException | BowlIsEmptyException | BowlNotOwnedException e) {
                 throw new RuntimeException(e);
             }
         });
@@ -554,8 +494,8 @@ public class BowlTests {
     }
 
     @Test
-    public void testInvalidPlayInputThrowsInvalidPitnumberException() {
-        Assertions.assertThrows(InvalidPitnumberException.class, () -> rootbowl.play(20));
+    public void testInvalidPlayInputThrowsInvalidPitNumberException() {
+        Assertions.assertThrows(InvalidPitNumberException.class, () -> rootbowl.play(20));
     }
 
     // Auxiliary functions

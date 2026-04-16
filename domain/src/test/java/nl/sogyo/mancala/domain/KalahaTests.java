@@ -66,7 +66,7 @@ public class KalahaTests {
     }
 
     @Test
-    public void testKalahaReceivesStonesAfterCapture() throws InvalidPitnumberException {
+    public void testKalahaReceivesStonesAfterCapture() throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
 
         rootbowl.play(4);
         rootbowl.play(7);

@@ -107,7 +107,7 @@ public class PlayerTests {
 
     @ParameterizedTest
     @ValueSource(ints = {0,1,2,3,4,5,6})
-    public void testPlayerTurnEndsBasedOnLastStoneLandingInBowl(int count) throws InvalidPitnumberException {
+    public void testPlayerTurnEndsBasedOnLastStoneLandingInBowl(int count) throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
         int[][] turnEndScenario = turnEndScenarios(count);
         boolean expectedTurnEnd = (turnEndScenario[1][0] == 1);
 
@@ -134,7 +134,7 @@ public class PlayerTests {
 
     @ParameterizedTest
     @ValueSource(ints = {2,3,4,5})
-    public void testPlayerReceivesScoreAfterStonesPassThroughKalaha(int playedBowl) throws InvalidPitnumberException {
+    public void testPlayerReceivesScoreAfterStonesPassThroughKalaha(int playedBowl) throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
         int initialScore = player.getScore();
 
         rootbowl.play(playedBowl);
@@ -148,7 +148,7 @@ public class PlayerTests {
 
     @ParameterizedTest
     @ValueSource(ints = {9,10,11,12})
-    public void testOpponentReceivesScoreAfterStonesPassThroughKalaha(int playedBowl) throws InvalidPitnumberException {
+    public void testOpponentReceivesScoreAfterStonesPassThroughKalaha(int playedBowl) throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
         int initialScore = opponent.getScore();
         player.switchTurn();
 
@@ -167,7 +167,7 @@ public class PlayerTests {
         Arrays.stream(endCheckScenarios[count]).forEach(n -> {
             try {
                 rootbowl.play(n);
-            } catch (InvalidPitnumberException e) {
+            } catch (InvalidPitNumberException e) {
                 throw new RuntimeException(e);
             }
         });
