@@ -376,7 +376,7 @@ public class BowlTests {
     }
 
     @Test
-    public void testGameEndCheckReturnsTrueWhenOpponentSideIsEmpty() throws InvalidPitNumberException, BowlIsEmptyException, BowlNotOwnedException {
+    public void testGameEndCheckReturnsTrueWhenOpponentSideIsEmpty() throws BowlIsEmptyException, BowlNotOwnedException, InvalidPitNumberException {
         Arrays.stream(endCheckScenarioOpponent).forEach(Unchecked.intConsumer(n -> rootbowl.play(n)));
         boolean check = rootbowl.play(7);
 
