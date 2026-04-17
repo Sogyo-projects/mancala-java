@@ -1,0 +1,52 @@
+package nl.sogyo.mancala.domain;
+
+public class Mancala {
+    Bowl rootbowl;
+
+    public Mancala() {
+        this(new int[]{0, 4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0});
+    }
+
+    public Mancala(int[] customBoard) {
+        rootbowl = new Bowl(customBoard);
+    }
+
+    public void play(int count) throws BowlIsEmptyException, BowlNotOwnedException, InvalidPitNumberException {
+        rootbowl.play(count);
+    }
+
+    public boolean checkGameIsOver() {
+        return rootbowl.checkGameIsOver();
+    }
+
+    public void cleanUp() {
+        rootbowl.initiateCleanUp();
+    }
+
+    public void reset() {
+        rootbowl = new Bowl();
+    }
+
+    public Player getActivePlayer() {
+        return rootbowl.owner.getHasTurn() ? rootbowl.owner : rootbowl.owner.getOpponent();
+    }
+
+    public int[] getBoardState() {
+        return new int[]{
+                rootbowl.getNeighbour(0).getAmount(),
+                rootbowl.getNeighbour(1).getAmount(),
+                rootbowl.getNeighbour(2).getAmount(),
+                rootbowl.getNeighbour(3).getAmount(),
+                rootbowl.getNeighbour(4).getAmount(),
+                rootbowl.getNeighbour(5).getAmount(),
+                rootbowl.getNeighbour(6).getAmount(),
+                rootbowl.getNeighbour(7).getAmount(),
+                rootbowl.getNeighbour(8).getAmount(),
+                rootbowl.getNeighbour(9).getAmount(),
+                rootbowl.getNeighbour(10).getAmount(),
+                rootbowl.getNeighbour(11).getAmount(),
+                rootbowl.getNeighbour(12).getAmount(),
+                rootbowl.getNeighbour(13).getAmount()
+        };
+    }
+}
