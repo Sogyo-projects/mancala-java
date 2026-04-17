@@ -25,7 +25,7 @@ public class KalahaTests {
 
     @Test
     public void testKalahaCanBeCreated() {
-        Assertions.assertDoesNotThrow(() -> new Kalaha(0, rootbowl, owner));
+        Assertions.assertDoesNotThrow(() -> new Kalaha(rootbowl, owner));
     }
 
     @Test

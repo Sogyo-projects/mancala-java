@@ -2,19 +2,24 @@ package nl.sogyo.mancala.domain;
 
 public class Kalaha extends Pit {
 
-    protected Kalaha(int neighboursToGo, Bowl rootbowl, Player owner) {
-        super(owner, 0);
+    protected Kalaha(Bowl rootbowl, Player owner) {
+        super(owner);
 
-        if (neighboursToGo == 8) { this.neighbour = new Bowl(neighboursToGo - 1, rootbowl, owner.getOpponent());}
+        this.amount = 0;
+        if (this.getOwner().equals(rootbowl.getOwner())) {
+            this.neighbour = new Bowl(7, rootbowl, this.getOwner().getOpponent());
+        }
         else {
             this.neighbour = rootbowl;
         }
     }
 
-    protected Kalaha(int neighboursToGo, Bowl rootbowl, Player owner, int[] customBoard) {
-        super(owner, customBoard[14 - neighboursToGo]);
+    protected Kalaha(Bowl rootbowl, Player owner, int[] customBoard) {
+        super(owner);
 
-        if (neighboursToGo == 8) { this.neighbour = new Bowl(neighboursToGo - 1, rootbowl, owner.getOpponent(), customBoard);}
+        this.amount = owner.equals(rootbowl.getOwner()) ? customBoard[6] : customBoard[13];
+        if (owner == rootbowl.getOwner()) {
+            this.neighbour = new Bowl(7, rootbowl, this.getOwner().getOpponent(), customBoard); }
         else {
             this.neighbour = rootbowl;
         }
@@ -54,12 +59,12 @@ public class Kalaha extends Pit {
         return capturedAmount;
     }
 
-    public boolean checkGameIsOver(Bowl checkStarter, Player player) {
+    public boolean checkGameIsOver(Pit checkStarter, Player player) {
         return this.neighbour.checkGameIsOver(checkStarter, player);
     }
 
     @Override
-    protected int cleanUp(int stones, Bowl cleanStarter, Player owner) {
+    protected int cleanUp(int stones, Pit cleanStarter, Player owner) {
         if(this.getOwner().equals(owner)) {
             int totalBoardStones = neighbour.cleanUp(stones, cleanStarter, owner);
             this.addStones(totalBoardStones);
@@ -78,5 +83,10 @@ public class Kalaha extends Pit {
         for (int i = 0; i < stones; i++) {
             this.addStone();
         }
+    }
+
+    @Override
+    protected Pit getOppositePit() {
+        return this;
     }
 }

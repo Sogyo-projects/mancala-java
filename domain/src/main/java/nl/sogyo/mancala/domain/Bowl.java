@@ -3,32 +3,36 @@ package nl.sogyo.mancala.domain;
 public class Bowl extends Pit {
 
     public Bowl() {
-        super(new Player(), 4);
+        super(new Player());
 
-        this.neighbour = new Bowl(13, this, this.getOwner());
+        this.amount = 4;
+        this.neighbour = new Bowl(6, this, this.getOwner());
     }
 
     protected Bowl(int neighboursToGo, Bowl rootbowl, Player owner) {
-        super(owner, 4);
+        super(owner);
 
-        if (neighboursToGo == 9 || neighboursToGo == 2) {
-            this.neighbour = new Kalaha(neighboursToGo - 1, rootbowl, owner);
+        this.amount = 4;
+        if (neighboursToGo == 2) {
+            this.neighbour = new Kalaha(rootbowl, owner);
         } else {
             this.neighbour = new Bowl(neighboursToGo - 1, rootbowl, owner);
         }
     }
 
     public Bowl(int[] customBoard) {
-        super(new Player(), customBoard[0]);
+        super(new Player());
 
-        this.neighbour = new Bowl(13, this, this.getOwner(), customBoard);
+        this.amount = customBoard[0];
+        this.neighbour = new Bowl(6, this, this.getOwner(), customBoard);
     }
 
     protected Bowl(int neighboursToGo, Bowl rootbowl, Player owner, int[] customBoard) {
-        super(owner, customBoard[14 - neighboursToGo]);
+        super(owner);
 
+        this.amount = owner.equals(rootbowl.getOwner()) ? customBoard[7 - neighboursToGo] : customBoard[14 - neighboursToGo];
         if (neighboursToGo == 9 || neighboursToGo == 2) {
-            this.neighbour = new Kalaha(neighboursToGo - 1, rootbowl, owner, customBoard);
+            this.neighbour = new Kalaha(rootbowl, owner, customBoard);
         } else {
             this.neighbour = new Bowl(neighboursToGo - 1, rootbowl, owner, customBoard);
         }
@@ -109,7 +113,7 @@ public class Bowl extends Pit {
         }
     }
 
-    public boolean checkGameIsOver(Bowl checkStarter, Player player) {
+    public boolean checkGameIsOver(Pit checkStarter, Player player) {
         if (this.getAmount() != 0 && this.getOwner().equals(player)) {
             return false;
 

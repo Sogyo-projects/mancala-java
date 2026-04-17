@@ -2,20 +2,18 @@ package nl.sogyo.mancala.domain;
 
 public abstract class Pit {
     private final Player owner;
-    private int amount;
+    protected int amount;
     protected Pit neighbour;
 
-    Pit(Player owner, int amount) {
+    Pit(Player owner) {
         this.owner = owner;
-        this.amount = amount;
     }
 
     abstract boolean pass(int stones, Player player);           // passes stones, returns end turn boolean
     abstract int capture(int counter);
-    abstract boolean checkGameIsOver(Bowl checkStarter, Player player);
-    //abstract int cleanUp(int stones, Bowl cleanStarter, Player owner);
+    abstract boolean checkGameIsOver(Pit checkStarter, Player player);
 
-    protected int cleanUp(int stones, Bowl cleanStarter, Player owner) {
+    protected int cleanUp(int stones, Pit cleanStarter, Player owner) {
         if (!this.equals(cleanStarter)) {
             if (!this.getOwner().equals(owner)) {
                 return neighbour.cleanUp(stones, cleanStarter, owner);
@@ -44,5 +42,8 @@ public abstract class Pit {
         } else {
             return this;
         }
+    }
+    protected Pit getOppositePit() {
+        return neighbour.getOppositePit().getNeighbour(1);
     }
 }
