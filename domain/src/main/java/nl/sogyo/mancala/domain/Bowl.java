@@ -3,21 +3,7 @@ package nl.sogyo.mancala.domain;
 public class Bowl extends Pit {
 
     public Bowl() {
-        super(new Player());
-
-        this.amount = 4;
-        this.neighbour = new Bowl(6, this, this.getOwner());
-    }
-
-    protected Bowl(int neighboursToGo, Bowl rootbowl, Player owner) {
-        super(owner);
-
-        this.amount = 4;
-        if (neighboursToGo == 2) {
-            this.neighbour = new Kalaha(rootbowl, owner);
-        } else {
-            this.neighbour = new Bowl(neighboursToGo - 1, rootbowl, owner);
-        }
+        this(new int[]{4,4,4,4,4,4,0,4,4,4,4,4,4,0});           // delegate to other custom arg constructor
     }
 
     public Bowl(int[] customBoard) {

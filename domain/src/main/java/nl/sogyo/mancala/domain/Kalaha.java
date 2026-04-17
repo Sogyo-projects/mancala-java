@@ -3,15 +3,7 @@ package nl.sogyo.mancala.domain;
 public class Kalaha extends Pit {
 
     protected Kalaha(Bowl rootbowl, Player owner) {
-        super(owner);
-
-        this.amount = 0;
-        if (this.getOwner().equals(rootbowl.getOwner())) {
-            this.neighbour = new Bowl(7, rootbowl, this.getOwner().getOpponent());
-        }
-        else {
-            this.neighbour = rootbowl;
-        }
+        this(rootbowl, owner, new int[]{4,4,4,4,4,4,0,4,4,4,4,4,4,0});
     }
 
     protected Kalaha(Bowl rootbowl, Player owner, int[] customBoard) {
@@ -75,7 +67,7 @@ public class Kalaha extends Pit {
 
     @Override
     protected void addStone() {
-        super.addStone();
+        amount++;
         this.getOwner().receiveScore(this.getAmount());
     }
 
