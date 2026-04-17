@@ -17,10 +17,11 @@ public class Bowl extends Pit {
         super(owner);
 
         this.amount = owner.equals(rootbowl.owner) ? customBoard[7 - neighboursToGo] : customBoard[14 - neighboursToGo];
-        if (neighboursToGo == 2) {
-            this.neighbour = new Kalaha(rootbowl, owner, customBoard);
-        } else {
+
+        if (neighboursToGo != 2) {
             this.neighbour = new Bowl(neighboursToGo - 1, rootbowl, owner, customBoard);
+        } else {
+            this.neighbour = new Kalaha(rootbowl, owner, customBoard);
         }
     }
 
@@ -29,11 +30,13 @@ public class Bowl extends Pit {
     }
 
     private void play() throws BowlNotOwnedException, BowlIsEmptyException {
+
         if (!this.owner.getHasTurn()) {
             throw new BowlNotOwnedException("Invalid pit number. Please play your own pits only.");
         } else if (!(this.amount > 0)) {
             throw new BowlIsEmptyException("Invalid pit number. Bowl is empty.");
         } else {
+
             neighbour.pass(this.amount, this.owner);
             this.evaluateMove();
             this.emptyStones();
@@ -52,7 +55,7 @@ public class Bowl extends Pit {
         Pit lastPit = this.getLastPit(this.amount, this.owner);
 
         if (lastPit instanceof Bowl) {
-            if (lastPit.owner.equals(this.owner) && ((Bowl) lastPit).checkCapture()) {
+            if (((Bowl) lastPit).checkCapture(this.owner)) {
                 ((Bowl) lastPit).capture();
             }
 
@@ -62,10 +65,10 @@ public class Bowl extends Pit {
         }
     }
 
-    private boolean checkCapture() {
+    private boolean checkCapture(Player owner) {
         Bowl oppositePit = (Bowl) this.getOppositePit();
 
-        return this.amount == 1 && oppositePit.getAmount() != 0;
+        return this.amount == 1 && this.owner.equals(owner) && oppositePit.getAmount() != 0;
     }
 
     private void capture() {
@@ -81,7 +84,6 @@ public class Bowl extends Pit {
     }
 
     boolean checkGameIsOver() {
-
         return this.getNeighbour(1).checkGameIsOver(this, this.owner) || this.getNeighbour(1).checkGameIsOver(this, this.owner.getOpponent());
     }
 

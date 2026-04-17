@@ -7,3 +7,4 @@
 
 rootProject.name = 'mancala'
 include('domain')
+include('ui')
