@@ -4,7 +4,7 @@ public class Mancala {
     Bowl rootbowl;
 
     public Mancala() {
-        this(new int[]{0, 4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0});
+        this(new int[]{4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0});
     }
 
     public Mancala(int[] customBoard) {
@@ -12,18 +12,20 @@ public class Mancala {
     }
 
     public void play(int count) throws BowlIsEmptyException, BowlNotOwnedException, InvalidPitNumberException {
-        if (rootbowl.getOwner().getHasTurn()) {
-            count = count - 1 + 7;
-        }
-
         if (!(count > 0 && count < 7)) {
             throw new InvalidPitNumberException("Invalid pit number. Provide a number between 1 and 6.");
+        }
+
+        if (!rootbowl.getOwner().getHasTurn()) {
+            count = count - 1 + 7;
+        } else {
+            count--;
         }
 
         rootbowl.play(count);
     }
 
-    public boolean checkGameIsOver(Player player) {
+    public boolean checkGameIsOver() {
         return rootbowl.checkGameIsOver();
     }
 
