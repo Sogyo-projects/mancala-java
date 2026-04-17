@@ -2,83 +2,83 @@ package nl.sogyo.mancala.domain;
 
 public class Kalaha extends Pit {
 
-    protected Kalaha(Bowl rootbowl, Player owner) {
+    Kalaha(Bowl rootbowl, Player owner) {
         this(rootbowl, owner, new int[]{4,4,4,4,4,4,0,4,4,4,4,4,4,0});
     }
 
-    protected Kalaha(Bowl rootbowl, Player owner, int[] customBoard) {
+    Kalaha(Bowl rootbowl, Player owner, int[] customBoard) {
         super(owner);
 
-        this.amount = owner.equals(rootbowl.getOwner()) ? customBoard[6] : customBoard[13];
-        if (owner == rootbowl.getOwner()) {
-            this.neighbour = new Bowl(7, rootbowl, this.getOwner().getOpponent(), customBoard); }
+        this.amount = owner.equals(rootbowl.owner) ? customBoard[6] : customBoard[13];
+        if (owner == rootbowl.owner) {
+            this.neighbour = new Bowl(7, rootbowl, this.owner.getOpponent(), customBoard); }
         else {
             this.neighbour = rootbowl;
         }
     }
 
-    public boolean pass(int stones, Player player) {
-        if (this.getOwner().equals(player)) {
+    void pass(int stones, Player player) {
+        if (this.owner.equals(player)) {
 
-            if (stones >= 1) {
-                this.addStone();
+            this.addStone();
 
-                if (stones == 1) {
-                    return false;
-                }
-
-                return neighbour.pass(stones - 1, player);
+            if (stones > 1) {
+                neighbour.pass(stones - 1, player);
+                return;
             }
-            return true;        // Case stones == 0 or negative, but should not happen
+        } else {
+            neighbour.pass(stones, player);
         }
-
-        return neighbour.pass(stones, player);
     }
 
-    public int capture(int counter) {
-        int capturedAmount;
-
-        counter *= -1; counter++;
-
-        capturedAmount = neighbour.capture(counter);
-
-        if (capturedAmount != -1) {
-            this.addStones(1 + capturedAmount);
-
-            return 0;
+    boolean checkGameIsOver(Pit checkStarter, Player player) {
+        if (this.equals(checkStarter)) {
+            return true;
+        } else {
+            return this.neighbour.checkGameIsOver(checkStarter, player);
         }
-
-        return capturedAmount;
     }
 
-    public boolean checkGameIsOver(Pit checkStarter, Player player) {
-        return this.neighbour.checkGameIsOver(checkStarter, player);
-    }
+    void cleanUp(int stones, Pit cleanStarter) {
+        this.addStones(stones);
 
-    @Override
-    protected int cleanUp(int stones, Pit cleanStarter, Player owner) {
-        if(this.getOwner().equals(owner)) {
-            int totalBoardStones = neighbour.cleanUp(stones, cleanStarter, owner);
-            this.addStones(totalBoardStones);
-            return 0;
+        if(!this.equals(cleanStarter)) {
+            neighbour.cleanUp(0, cleanStarter);
         }
-        return neighbour.cleanUp(stones, cleanStarter, owner);
     }
 
     @Override
     protected void addStone() {
         amount++;
-        this.getOwner().receiveScore(this.getAmount());
+        this.owner.receiveScore(this.amount);
     }
 
-    private void addStones(int stones) {
+    public void addStones(int stones) {
         for (int i = 0; i < stones; i++) {
             this.addStone();
         }
     }
 
     @Override
-    protected Pit getOppositePit() {
+    Pit getOppositePit() {
         return this;
+    }
+
+    @Override
+    Pit getNextKalaha() {
+        return this;
+    }
+
+    @Override
+    Pit getLastPit(int count, Player owner) {
+        if (!this.owner.equals(owner)) {
+            return this.neighbour.getLastPit(count, owner);
+        } else {
+            if (count > 0) {
+                return this.neighbour.getLastPit(count - 1, owner);
+            } else {
+                return this;
+            }
+        }
     }
 }

@@ -167,10 +167,12 @@ public class PlayerTests {
         Arrays.stream(endCheckScenarios[count]).forEach(n -> {
             try {
                 rootbowl.play(n);
-            } catch (InvalidPitNumberException | BowlIsEmptyException | BowlNotOwnedException e) {
+            } catch (BowlIsEmptyException | BowlNotOwnedException e) {
                 throw new RuntimeException(e);
             }
         });
+
+        if (rootbowl.checkGameIsOver()) { rootbowl.initiateCleanUp(); }
 
         int playerEndScore = player.getScore();
         int playerKalahaAmount = bowls.get(6).getAmount();

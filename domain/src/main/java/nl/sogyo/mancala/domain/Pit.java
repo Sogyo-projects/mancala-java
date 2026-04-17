@@ -1,49 +1,53 @@
 package nl.sogyo.mancala.domain;
 
 public abstract class Pit {
-    private final Player owner;
-    protected int amount;
-    protected Pit neighbour;
+    final Player owner;
+    int amount;
+    Pit neighbour;
 
     Pit(Player owner) {
         this.owner = owner;
     }
 
-    abstract boolean pass(int stones, Player player);           // passes stones, returns end turn boolean
-    abstract int capture(int counter);
+    abstract void pass(int stones, Player player);           // passes stones, returns end turn boolean
+
     abstract boolean checkGameIsOver(Pit checkStarter, Player player);
 
-    protected int cleanUp(int stones, Pit cleanStarter, Player owner) {
-        if (!this.equals(cleanStarter)) {
-            if (!this.getOwner().equals(owner)) {
-                return neighbour.cleanUp(stones, cleanStarter, owner);
-            } else {
-                return neighbour.cleanUp(stones + this.emptyStones(), cleanStarter, owner);
-            }
-        }
+    abstract void cleanUp(int stones, Pit cleanStarter);//, Player owner);
 
-        return stones;
-    }
-
-    protected int emptyStones() {
-        int temp = this.amount;
-        this.amount = 0;
-        return temp;
-    }
-    protected void addStone() {
+    void addStone() {
         this.amount += 1;
     }
 
-    protected int getAmount() { return this.amount; }
-    protected Player getOwner() { return this.owner; }
-    protected Pit getNeighbour(int count) {
+    int getAmount() {
+        return this.amount;
+    }
+
+    Player getOwner() {
+        return this.owner;
+    }
+
+    Pit getNeighbour(int count) {
         if (count >= 1) {
             return neighbour.getNeighbour(count - 1);
         } else {
             return this;
         }
     }
-    protected Pit getOppositePit() {
+
+    Pit getOppositePit() {
         return neighbour.getOppositePit().getNeighbour(1);
+    }
+
+    Pit getNextKalaha() {
+        return this.neighbour.getNextKalaha();
+    }
+
+    Pit getLastPit(int count, Player owner) {
+        if (count > 0) {
+            return this.neighbour.getLastPit(count - 1, owner);
+        } else {
+            return this;
+        }
     }
 }

@@ -12,10 +12,18 @@ public class Mancala {
     }
 
     public void play(int count) throws BowlIsEmptyException, BowlNotOwnedException, InvalidPitNumberException {
+        if (rootbowl.getOwner().getHasTurn()) {
+            count = count - 1 + 7;
+        }
+
+        if (!(count > 0 && count < 7)) {
+            throw new InvalidPitNumberException("Invalid pit number. Provide a number between 1 and 6.");
+        }
+
         rootbowl.play(count);
     }
 
-    public boolean checkGameIsOver() {
+    public boolean checkGameIsOver(Player player) {
         return rootbowl.checkGameIsOver();
     }
 
@@ -27,8 +35,8 @@ public class Mancala {
         rootbowl = new Bowl();
     }
 
-    public Player getActivePlayer() {
-        return rootbowl.owner.getHasTurn() ? rootbowl.owner : rootbowl.owner.getOpponent();
+    public int getActivePlayer() {
+        return rootbowl.owner.getHasTurn() ? 1 : 2;
     }
 
     public int[] getBoardState() {
