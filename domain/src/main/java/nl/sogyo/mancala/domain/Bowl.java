@@ -17,7 +17,7 @@ public class Bowl extends Pit {
         super(owner);
 
         this.amount = owner.equals(rootbowl.getOwner()) ? customBoard[7 - neighboursToGo] : customBoard[14 - neighboursToGo];
-        if (neighboursToGo == 9 || neighboursToGo == 2) {
+        if (neighboursToGo == 2) {
             this.neighbour = new Kalaha(rootbowl, owner, customBoard);
         } else {
             this.neighbour = new Bowl(neighboursToGo - 1, rootbowl, owner, customBoard);
