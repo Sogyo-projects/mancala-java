@@ -31,7 +31,7 @@ public class Kalaha extends Pit {
         }
     }
 
-    boolean checkGameIsOver(Pit checkStarter, Player player) {
+    boolean checkGameIsOver(Kalaha checkStarter, Player player) {
         if (this.equals(checkStarter)) {
             return true;
         } else {

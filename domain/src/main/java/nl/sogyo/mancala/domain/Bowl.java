@@ -33,14 +33,14 @@ public class Bowl extends Pit {
 
         if (!this.owner.getHasTurn()) {
             throw new BowlNotOwnedException("Invalid pit number. Please play your own pits only.");
-        } else if (!(this.amount > 0)) {
-            throw new BowlIsEmptyException("Invalid pit number. Bowl is empty.");
-        } else {
-
-            neighbour.pass(this.amount, this.owner);
-            this.evaluateMove();
-            this.emptyStones();
         }
+        if (!(this.amount > 0)) {
+            throw new BowlIsEmptyException("Invalid pit number. Bowl is empty.");
+        }
+
+        int tempValue = this.amount;
+        this.emptyStones();
+        neighbour.pass(tempValue, this.owner);
     }
 
     public void pass(int stones, Player player) {
@@ -48,27 +48,20 @@ public class Bowl extends Pit {
 
         if (stones > 1) {
             neighbour.pass(stones - 1, player);
-        }
-    }
+        } else {
 
-    public void evaluateMove() {
-        Pit lastPit = this.getLastPit(this.amount, this.owner);
-
-        if (lastPit instanceof Bowl) {
-            if (((Bowl) lastPit).checkCapture(this.owner)) {
-                ((Bowl) lastPit).capture();
+            if (this.checkCapture()) {
+                this.capture();
             }
 
             this.owner.switchTurn();
-        } else if (!lastPit.owner.equals(this.owner)) {
-            this.owner.switchTurn();
         }
     }
 
-    private boolean checkCapture(Player owner) {
+    private boolean checkCapture() {
         Bowl oppositePit = (Bowl) this.getOppositePit();
 
-        return this.amount == 1 && this.owner.equals(owner) && oppositePit.getAmount() != 0;
+        return this.amount == 1 && this.owner.getHasTurn() && oppositePit.getAmount() != 0;
     }
 
     private void capture() {
@@ -84,18 +77,17 @@ public class Bowl extends Pit {
     }
 
     boolean checkGameIsOver() {
-        return this.getNeighbour(1).checkGameIsOver(this, this.owner) || this.getNeighbour(1).checkGameIsOver(this, this.owner.getOpponent());
+        Kalaha nextKalaha = this.getNextKalaha();
+
+        return nextKalaha.checkGameIsOver(nextKalaha, this.owner) || nextKalaha.checkGameIsOver(nextKalaha, this.owner.getOpponent());
     }
 
-    boolean checkGameIsOver(Pit checkStarter, Player player) {
-        if (this.equals(checkStarter)) {
-            return true;
+    boolean checkGameIsOver(Kalaha checkStarter, Player player) {
+
+        if (this.amount != 0 && this.owner.equals(player)) {
+            return false;
         } else {
-            if (this.amount != 0 && this.owner.equals(player)) {
-                return false;
-            } else {
-                return neighbour.checkGameIsOver(checkStarter, player);
-            }
+            return neighbour.checkGameIsOver(checkStarter, player);
         }
     }
 
