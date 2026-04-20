@@ -9,7 +9,7 @@ public abstract class Pit {
         this.owner = owner;
     }
 
-    abstract void pass(int stones);           // passes stones, returns end turn boolean
+    abstract void pass(int stones);
 
     abstract boolean checkGameIsOver(Kalaha checkStarter, Player player);
 
@@ -37,13 +37,5 @@ public abstract class Pit {
 
     Pit getOppositePit() {
         return neighbour.getOppositePit().getNeighbour(1);
-    }
-
-    Pit getLastPit(int count, Player owner) {
-        if (count > 0) {
-            return this.neighbour.getLastPit(count - 1, owner);
-        } else {
-            return this;
-        }
     }
 }
