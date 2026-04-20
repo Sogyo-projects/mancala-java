@@ -186,5 +186,5 @@ public class PlayerTests {
                 () -> Assertions.assertEquals(opponentKalahaAmount, opponentEndScore),
                 () -> Assertions.assertEquals(48, playerEndScore+opponentEndScore));
     }
-    private final int[][] endCheckScenarios = {{2,5,8,7,4,10,5,3,9,5,4,5,0,5,2,10,4,5,3,5,1,8,5,4,5,3,7,2}, {2,5,12,2,8,11,2,7,0,2,12,0,10,4,12,10,0,7,5,8,3,11,0,8,4,7,2,10,3,9,3,10,0,12,0,11,0,12,7}};
+    private final int[][] endCheckScenarios = {{2,5,8,7,4,10,5,3,9,5,4,5,0,5,2,10,4,5,3,5,1,8,5,4,5,3,7,2,10}, {2,5,12,2,8,11,2,7,0,2,12,0,10,4,12,10,0,7,5,8,3,11,0,8,4,7,2,10,3,9,3,10,0,12,0,11,0,12,7,2}};
 }

@@ -90,15 +90,15 @@ public class Bowl extends Pit {
     boolean checkGameIsOver() {
         Kalaha nextKalaha = this.getNextKalaha();
 
-        return nextKalaha.neighbour.checkGameIsOver(nextKalaha, this.owner) || nextKalaha.neighbour.checkGameIsOver(nextKalaha, this.owner.getOpponent());
+        return nextKalaha.neighbour.checkGameIsOver(nextKalaha);
     }
 
-    boolean checkGameIsOver(Kalaha checkStarter, Player player) {
+    boolean checkGameIsOver(Kalaha checkStarter) {
 
-        if (this.amount != 0 && this.owner.equals(player)) {
+        if (this.amount != 0 && this.owner.getHasTurn()) {
             return false;
         } else {
-            return neighbour.checkGameIsOver(checkStarter, player);
+            return neighbour.checkGameIsOver(checkStarter);//, player);
         }
     }
 

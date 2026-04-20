@@ -11,7 +11,7 @@ public abstract class Pit {
 
     abstract void pass(int stones);
 
-    abstract boolean checkGameIsOver(Kalaha checkStarter, Player player);
+    abstract boolean checkGameIsOver(Kalaha checkStarter);//, Player player);
 
     abstract void cleanUp(int stones, Pit cleanStarter);//, Player owner);
 

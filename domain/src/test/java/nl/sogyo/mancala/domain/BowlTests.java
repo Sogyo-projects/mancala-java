@@ -382,18 +382,18 @@ public class BowlTests {
     @Test
     public void testGameEndCheckReturnsTrueWhenOpponentSideIsEmpty() throws BowlIsEmptyException, BowlNotOwnedException {
         Arrays.stream(endCheckScenarioOpponent).forEach(Unchecked.intConsumer(n -> rootbowl.play(n)));
-        rootbowl.play(7);
+        rootbowl.play(2);
 
         boolean check = rootbowl.checkGameIsOver();
 
         assert check;
     }
-    private final int[] endCheckScenarioOpponent = {2,5,12,2,8,11,2,7,0,2,12,0,10,4,12,10,0,7,5,8,3,11,0,8,4,7,2,10,3,9,3,10,0,12,0,11,0,12};
+    private final int[] endCheckScenarioOpponent = {2,5,12,2,8,11,2,7,0,2,12,0,10,4,12,10,0,7,5,8,3,11,0,8,4,7,2,10,3,9,3,10,0,12,0,11,0,12,7};
 
     @Test
     public void testPlayerSideIsEmptiedAfterOpponentsSideWasEmpty() throws BowlIsEmptyException, BowlNotOwnedException {
         Arrays.stream(endCheckScenarioOpponent).forEach(Unchecked.intConsumer(n -> rootbowl.play(n)));
-        rootbowl.play(7);
+        rootbowl.play(2);
 
         if (rootbowl.checkGameIsOver()) { rootbowl.initiateCleanUp(); }
 
@@ -416,7 +416,7 @@ public class BowlTests {
         int kalahaInitialAmount = boardState[6];
         int toBeSummedAmount =  boardState[0] + boardState[1] + boardState[2] + boardState[3] + boardState[5]; // exclude 4 since it will be captured in the next (last) turn
 
-        rootbowl.play(7);
+        rootbowl.play(2);
 
         if (rootbowl.checkGameIsOver()) {rootbowl.initiateCleanUp();}
 
@@ -427,7 +427,7 @@ public class BowlTests {
     @Test
     public void testKalahasTogetherContain48StonesAfterPlayerCleanup() throws BowlIsEmptyException, BowlNotOwnedException {
         Arrays.stream(endCheckScenarioOpponent).forEach(Unchecked.intConsumer(n -> rootbowl.play(n)));
-        rootbowl.play(7);
+        rootbowl.play(2);
 
         if (rootbowl.checkGameIsOver()) {rootbowl.initiateCleanUp();}
 
@@ -438,18 +438,19 @@ public class BowlTests {
     @Test
     public void testGameEndCheckReturnsTrueWhenPlayerSideIsEmpty() throws BowlIsEmptyException, BowlNotOwnedException {
         Arrays.stream(endCheckScenarioPlayer).forEach(Unchecked.intConsumer(n -> rootbowl.play(n)));
-        rootbowl.play(2);
+        //rootbowl.play(2);
+        rootbowl.play(10);
 
         boolean check = rootbowl.checkGameIsOver();
 
         assert check;
     }
-    private final int[] endCheckScenarioPlayer = {2,5,8,7,4,10,5,3,9,5,4,5,0,5,2,10,4,5,3,5,1,8,5,4,5,3,7};
+    private final int[] endCheckScenarioPlayer = {2,5,8,7,4,10,5,3,9,5,4,5,0,5,2,10,4,5,3,5,1,8,5,4,5,3,7,2};
 
     @Test
     public void testOpponentSideIsEmptiedAfterPlayersSideWasEmpty() throws BowlIsEmptyException, BowlNotOwnedException {
         Arrays.stream(endCheckScenarioPlayer).forEach(Unchecked.intConsumer(n -> rootbowl.play(n)));
-        rootbowl.play(2);
+        rootbowl.play(10);
 
         boolean emptySide = true;
 
@@ -472,7 +473,7 @@ public class BowlTests {
         int kalahaInitialAmount = boardState[13];
         int toBeSummedAmount =  boardState[7] + boardState[8] + boardState[10] + boardState[11] + boardState[12]; // exclude 9 since it will be captured in the next (last) turn
 
-        rootbowl.play(2);
+        rootbowl.play(10);
 
         if (rootbowl.checkGameIsOver()) { rootbowl.initiateCleanUp(); }
 
@@ -489,7 +490,7 @@ public class BowlTests {
                 throw new RuntimeException(e);
             }
         });
-        rootbowl.play(2);
+        rootbowl.play(10);
 
         if (rootbowl.checkGameIsOver()) { rootbowl.initiateCleanUp(); }
 
