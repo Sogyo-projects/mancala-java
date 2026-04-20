@@ -45,6 +45,10 @@ public class Mancala {
         return rootbowl.owner.getHasTurn() ? 1 : 2;
     }
 
+    public int[] getScores() {
+        return new int[]{getBoardState()[6], getBoardState()[13]};
+    }
+
     public int[] getBoardState() {
         return new int[]{
                 rootbowl.getNeighbour(0).getAmount(),
