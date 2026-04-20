@@ -1,8 +1,8 @@
 package nl.sogyo.mancala.ui;
 
-import nl.sogyo.mancala.domain.BowlIsEmptyException;
-import nl.sogyo.mancala.domain.BowlNotOwnedException;
-import nl.sogyo.mancala.domain.InvalidPitNumberException;
+import nl.sogyo.mancala.domain.exceptions.BowlIsEmptyException;
+import nl.sogyo.mancala.domain.exceptions.BowlNotOwnedException;
+import nl.sogyo.mancala.domain.exceptions.InvalidPitNumberException;
 import nl.sogyo.mancala.domain.Mancala;
 
 import java.util.Arrays;

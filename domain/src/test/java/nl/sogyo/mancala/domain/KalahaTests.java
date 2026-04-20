@@ -1,5 +1,7 @@
 package nl.sogyo.mancala.domain;
 
+import nl.sogyo.mancala.domain.exceptions.BowlIsEmptyException;
+import nl.sogyo.mancala.domain.exceptions.BowlNotOwnedException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

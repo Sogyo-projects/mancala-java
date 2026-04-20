@@ -1,5 +1,8 @@
 package nl.sogyo.mancala.domain;
 
+import nl.sogyo.mancala.domain.exceptions.BowlIsEmptyException;
+import nl.sogyo.mancala.domain.exceptions.BowlNotOwnedException;
+
 public class Bowl extends Pit {
 
     public Bowl() {
@@ -124,4 +127,3 @@ public class Bowl extends Pit {
         }
     }
 }
-

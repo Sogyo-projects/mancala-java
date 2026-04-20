@@ -1,5 +1,7 @@
 package nl.sogyo.mancala.domain;
 
+import nl.sogyo.mancala.domain.exceptions.BowlIsEmptyException;
+import nl.sogyo.mancala.domain.exceptions.BowlNotOwnedException;
 import org.jooq.lambda.Unchecked;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -171,6 +173,11 @@ public class BowlTests {
         rootbowl.play(2);
 
         Assertions.assertThrows(BowlIsEmptyException.class, () -> rootbowl.play(2));
+    }
+
+    @Test
+    public void testPlayOnOpponentsPitThrowsException() {
+        Assertions.assertThrows(BowlNotOwnedException.class, () -> rootbowl.play(10));
     }
 
     @Test

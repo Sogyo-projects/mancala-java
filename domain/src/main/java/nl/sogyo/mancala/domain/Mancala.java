@@ -1,5 +1,9 @@
 package nl.sogyo.mancala.domain;
 
+import nl.sogyo.mancala.domain.exceptions.BowlIsEmptyException;
+import nl.sogyo.mancala.domain.exceptions.BowlNotOwnedException;
+import nl.sogyo.mancala.domain.exceptions.InvalidPitNumberException;
+
 public class Mancala {
     Bowl rootbowl;
 
