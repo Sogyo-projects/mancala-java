@@ -54,9 +54,7 @@ public class Kalaha extends Pit {
     }
 
     public void addStones(int stones) {
-        for (int i = 0; i < stones; i++) {
-            this.addStone();
-        }
+        this.amount += stones;
     }
 
     @Override
