@@ -27,13 +27,17 @@ public class Mancala {
         }
 
         rootbowl.play(count);
+
+        if (this.checkGameIsOver()) {
+            this.cleanUp();
+        }
     }
 
     public boolean checkGameIsOver() {
         return rootbowl.checkGameIsOver();
     }
 
-    public void cleanUp() {
+    private void cleanUp() {
         rootbowl.initiateCleanUp();
     }
 

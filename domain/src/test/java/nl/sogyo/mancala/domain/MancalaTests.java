@@ -59,18 +59,8 @@ public class MancalaTests {
 
         assert(game.checkGameIsOver());
     }
-    private final int[][] endCheckScenarios = {{3,6,2,1,5,4,6,4,3,6,5,6,1,6,3,4,5,6,4,6,2,2,6,5,6,4,1,3,4}, {3,6,6,3,2,5,3,1,1,3,6,1,4,5,6,4,1,1,6,2,4,5,1,2,5,1,3,4,4,3,4,4,1,6,1,5,1,6,1,3}};
+    private final int[][] endCheckScenarios = {{3,6,2,1,5,4,6,4,3,6,5,6,1,6,3,4,5,6,4,6,2,2,6,5,6,4,1,3}, {3,6,6,3,2,5,3,1,1,3,6,1,4,5,6,4,1,1,6,2,4,5,1,2,5,1,3,4,4,3,4,4,1,6,1,5,1,6,1}};
 
-    @Test
-    public void testCleanUpCleansBoard() {
-        int[] expectedState = new int[]{0,0,0,0,0,0,24,0,0,0,0,0,0,24};
-
-        game.cleanUp();
-
-        assert(Arrays.equals(expectedState, game.getBoardState()));
-
-    }
-    
     @Test
     public void testResetGivesNewBoard() {
         Bowl firstRootbowl = game.rootbowl;

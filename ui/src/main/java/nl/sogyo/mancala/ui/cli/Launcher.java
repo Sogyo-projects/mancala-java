@@ -56,11 +56,7 @@ class Client {
     }
 
     private void runGame(int[] boardState) {
-        while (true) {
-            if (game.checkGameIsOver()) {
-                game.cleanUp();
-                break;
-            }
+        while (!game.checkGameIsOver()) {
 
             if (hasBoardStateUpdated(boardState)) {
                 boardState = game.getBoardState();
@@ -73,8 +69,7 @@ class Client {
 
             try {
                 game.play(input);
-            }
-            catch (BowlIsEmptyException e) {
+            } catch (BowlIsEmptyException e) {
                 System.out.println("BowlIsEmptyException: you can't play an empty bowl.");
                 continue;
             } catch (BowlNotOwnedException e) {

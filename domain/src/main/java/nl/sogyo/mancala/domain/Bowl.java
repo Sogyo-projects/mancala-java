@@ -95,7 +95,7 @@ public class Bowl extends Pit {
 
     boolean checkGameIsOver(Kalaha checkStarter) {
 
-        if (this.amount != 0 && this.owner.getHasTurn()) {
+        if (this.amount != 0 && !this.owner.getHasTurn()) {
             return false;
         } else {
             return neighbour.checkGameIsOver(checkStarter);//, player);
