@@ -39,10 +39,6 @@ public abstract class Pit {
         return neighbour.getOppositePit().getNeighbour(1);
     }
 
-    Pit getNextKalaha() {
-        return this.neighbour.getNextKalaha();
-    }
-
     Pit getLastPit(int count, Player owner) {
         if (count > 0) {
             return this.neighbour.getLastPit(count - 1, owner);

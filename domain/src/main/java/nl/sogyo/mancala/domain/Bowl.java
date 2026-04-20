@@ -9,8 +9,8 @@ public class Bowl extends Pit {
     public Bowl(int[] customBoard) {
         super(new Player());
 
-        this.amount = customBoard[0];
         this.neighbour = new Bowl(6, this, this.owner, customBoard);
+        this.amount = customBoard[0];
     }
 
     Bowl(int neighboursToGo, Bowl rootbowl, Player owner, int[] customBoard) {
@@ -80,7 +80,7 @@ public class Bowl extends Pit {
         capturedAmount++;
         this.emptyStones();
 
-        ((Kalaha) this.getNextKalaha()).addStones(capturedAmount);
+        this.getNextKalaha().addStones(capturedAmount);
     }
 
     boolean checkGameIsOver() {
@@ -100,7 +100,7 @@ public class Bowl extends Pit {
     }
 
     public void initiateCleanUp() {
-        Kalaha nextKalaha = (Kalaha) getNextKalaha();
+        Kalaha nextKalaha = getNextKalaha();
 
         nextKalaha.getNeighbour(1).cleanUp(0, nextKalaha);
     }
@@ -114,6 +114,14 @@ public class Bowl extends Pit {
 
     public void emptyStones() {
         this.amount = 0;
+    }
+
+    Kalaha getNextKalaha() {
+        if (neighbour instanceof Kalaha) {
+            return (Kalaha) neighbour;
+        } else {
+            return ((Bowl) neighbour).getNextKalaha();
+        }
     }
 }
 

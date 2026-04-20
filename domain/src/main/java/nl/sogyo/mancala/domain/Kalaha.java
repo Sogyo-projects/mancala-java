@@ -65,11 +65,6 @@ public class Kalaha extends Pit {
     }
 
     @Override
-    Pit getNextKalaha() {
-        return this;
-    }
-
-    @Override
     Pit getLastPit(int count, Player owner) {
         if (!this.owner.equals(owner)) {
             return this.neighbour.getLastPit(count, owner);
