@@ -9,7 +9,7 @@ public abstract class Pit {
         this.owner = owner;
     }
 
-    abstract void pass(int stones, Player player);           // passes stones, returns end turn boolean
+    abstract void pass(int stones);           // passes stones, returns end turn boolean
 
     abstract boolean checkGameIsOver(Kalaha checkStarter, Player player);
 

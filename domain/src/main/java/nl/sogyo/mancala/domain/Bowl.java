@@ -40,21 +40,21 @@ public class Bowl extends Pit {
 
         int tempValue = this.amount;
         this.emptyStones();
-        neighbour.pass(tempValue, this.owner);
+        neighbour.pass(tempValue);
     }
 
-    public void pass(int stones, Player player) {
+    public void pass(int stones) {
         this.addStone();
 
         if (stones > 1) {
-            neighbour.pass(stones - 1, player);
+            neighbour.pass(stones - 1);
         } else {
 
             if (this.checkCapture()) {
                 this.capture();
             }
 
-            this.owner.switchTurn();
+            switchPlayerTurns();
         }
     }
 
@@ -62,6 +62,14 @@ public class Bowl extends Pit {
         Bowl oppositePit = (Bowl) this.getOppositePit();
 
         return this.amount == 1 && this.owner.getHasTurn() && oppositePit.getAmount() != 0;
+    }
+
+    private void switchPlayerTurns() {
+        if (this.owner.getHasTurn()) {
+            this.owner.switchTurn();
+        } else {
+            this.owner.getOpponent().switchTurn();
+        }
     }
 
     private void capture() {
@@ -79,7 +87,7 @@ public class Bowl extends Pit {
     boolean checkGameIsOver() {
         Kalaha nextKalaha = this.getNextKalaha();
 
-        return nextKalaha.checkGameIsOver(nextKalaha, this.owner) || nextKalaha.checkGameIsOver(nextKalaha, this.owner.getOpponent());
+        return nextKalaha.neighbour.checkGameIsOver(nextKalaha, this.owner) || nextKalaha.neighbour.checkGameIsOver(nextKalaha, this.owner.getOpponent());
     }
 
     boolean checkGameIsOver(Kalaha checkStarter, Player player) {

@@ -17,17 +17,16 @@ public class Kalaha extends Pit {
         }
     }
 
-    void pass(int stones, Player player) {
-        if (this.owner.equals(player)) {
+    void pass(int stones) {
+        if (this.owner.getHasTurn()) {
 
             this.addStone();
 
             if (stones > 1) {
-                neighbour.pass(stones - 1, player);
-                return;
+                neighbour.pass(stones - 1);
             }
         } else {
-            neighbour.pass(stones, player);
+            neighbour.pass(stones);
         }
     }
 
@@ -55,6 +54,7 @@ public class Kalaha extends Pit {
 
     public void addStones(int stones) {
         this.amount += stones;
+        this.owner.receiveScore(this.amount);
     }
 
     @Override
